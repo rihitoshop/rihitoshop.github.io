@@ -946,7 +946,16 @@ body.light .header::before, body.light .header::after { opacity: .1; }
   }
 
   async function llamarApi(ruta, opciones) {
-    var resp = await fetch(API_URL + ruta, opciones);
+    var resp;
+    try {
+      resp = await fetch(API_URL + ruta, opciones);
+    } catch (e) {
+      // Sin conexion o servidor apagado/despertando
+      var errRed = new Error("No se pudo conectar con el servidor. Espera 1 minuto e intenta de nuevo.");
+      errRed.code = errRed.message;
+      errRed.esErrorDeRed = true;
+      throw errRed;
+    }
     var data = await resp.json().catch(function() { return {}; });
     if (!resp.ok) {
       var err = new Error(data.error || "Error del servidor");
@@ -1224,6 +1233,16 @@ document.getElementById("loginButton").addEventListener("click", function() {
     document.getElementById("password").value = "";
     activarCuentaEnApp(user);
   }).catch(function(err) {
+    // Solo decimos "incorrectos" si el servidor realmente respondio eso.
+    // Si el servidor fallo o no responde, lo avisamos tal cual.
+    var credencialesIncorrectas = err && err.code === "Correo o contraseña incorrectos";
+    if (!credencialesIncorrectas) {
+      var textoError = (err && err.esErrorDeRed)
+        ? err.message
+        : "El servidor tuvo un problema. Intenta de nuevo en unos minutos.";
+      message.innerHTML = '<div class="no-account-hint">⚠️ ' + textoError + '</div>';
+      return;
+    }
     message.innerHTML = '<div class="no-account-hint">' + textos[idiomaActual].noAccountFoundMsg + '<br><span class="create-account-inline" id="createAccountFromLogin">' + textos[idiomaActual].createAccount + ' →</span></div>';
     document.getElementById("createAccountFromLogin").addEventListener("click", function() {
       document.getElementById("registerEmail").value = email;
