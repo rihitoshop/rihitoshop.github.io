@@ -481,6 +481,19 @@ app.post('/api/admin/add-balance', requireAdmin, async (req, res) => {
 // ============================================================
 // VERIFICAR ID DE JUGADOR (Free Fire) - via HL Gaming
 // ============================================================
+// Busca, en cualquier nivel de la respuesta, el primer bloque que tenga esa clave con texto.
+function buscarBloqueConClave(obj, clave, profundidad) {
+  profundidad = profundidad || 0;
+  if (!obj || typeof obj !== "object" || profundidad > 6) return null;
+  if (typeof obj[clave] === "string" && obj[clave]) return obj;
+  const claves = Object.keys(obj);
+  for (let i = 0; i < claves.length; i++) {
+    const hallado = buscarBloqueConClave(obj[claves[i]], clave, profundidad + 1);
+    if (hallado) return hallado;
+  }
+  return null;
+}
+
 async function buscarJugador(uid) {
   const url =
     HLGAMING_API_BASE +
@@ -499,9 +512,12 @@ async function buscarJugador(uid) {
     data = null;
   }
 
+  // Primero los lugares conocidos; si el servicio cambio su formato, se busca el bloque
+  // que tenga "AccountName" en cualquier parte de la respuesta (nombre y region salen del mismo bloque).
   const accountInfo =
     (data && data.result && data.result.AccountInfo) ||
     (data && data.result && data.result.basicInfo) ||
+    buscarBloqueConClave(data, "AccountName") ||
     null;
 
   const nickname = accountInfo && (accountInfo.AccountName || accountInfo.nickname);
