@@ -276,6 +276,20 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 
 #shopView { display: none; }
 .back-row { margin-bottom: 16px; }
+/* ---- Pestañas Juegos / Gift Cards ---- */
+#backFromGames { padding: 6px 11px; border-radius: 9px; font-size: 12px; gap: 5px; }
+#gamesView .back-row { margin-bottom: 10px; }
+.jg-tabs { display: grid; grid-template-columns: repeat(3,1fr); margin: 0 -18px 12px; padding: 0 4px 0 30px; border-bottom: 1px solid #1f242c; }
+.jg-tab { -webkit-user-select: none; user-select: none; outline: none; justify-self: center; position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 2px 11px; border: 0; background: transparent; cursor: pointer; color: #9aa3ad; font-family: inherit; font-size: 14px; font-weight: 700; -webkit-tap-highlight-color: transparent; }
+.jg-tab:focus, .jg-tab:focus-visible, .jg-tab:active { outline: none; background: transparent; }
+.jg-tab svg { width: 19px; height: 19px; fill: currentColor; }
+.jg-tab.activa { color: #5b9cf5; }
+.jg-tab.activa::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: #5b9cf5; transform-origin: center; animation: jgRayaAbrir .3s ease-out both; }
+@keyframes jgRayaAbrir { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
+.jg-vacio { grid-column: 1 / -1; text-align: center; padding: 34px 10px; border-radius: 16px; border: 1px dashed #2a3140; color: #7f93a0; font-size: 14px; }
+body.light .jg-tabs { border-bottom-color: #e3e8ee; }
+body.light .jg-tab { color: #6b7684; }
+body.light .jg-tab.activa { color: #2f86e8; }
 /* ---- Pantalla de juegos: buscador + tarjetas ---- */
 .jg-search { display:flex; align-items:center; gap:12px; height:40px; padding:0 7px 0 14px; margin:14px 0; border-radius:18px; background:#1a1f29; border:1px solid #262d39; }
 .jg-search > svg { flex:none; color:#9aa3af; }
@@ -765,12 +779,17 @@ body.light .header::before, body.light .header::after { opacity: .1; }
         <button type="button" class="back-button" id="backFromGames" data-i18n="backHome">‹ Volver al inicio</button>
       </div>
       <div class="store-section-title" id="gamesTitle" style="display:none">🎮 Juegos disponibles</div>
+      <div class="jg-tabs">
+        <button type="button" class="jg-tab activa" data-tab="juegos"><svg viewBox="0 0 32 20" style="height:14px;width:22px"><path fill-rule="evenodd" d="M9 1.5h14a7.5 7.5 0 0 1 7.4 6.3l1.1 6.6a4.2 4.2 0 0 1-7.3 3.3L21 14.5H11l-4.2 3.2A4.2 4.2 0 0 1 .5 14.4l1.1-6.6A7.5 7.5 0 0 1 9 1.5zM8 5.5h2v2h2v2h-2v2H8v-2H6v-2h2zM20.2 7a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0zM23.2 10a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0z"/></svg><span data-i18n="tabGames">Juegos</span></button>
+        <button type="button" class="jg-tab" data-tab="gift"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 4.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h8V7h2v4h8V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1zM4 13v6a2 2 0 0 0 2 2h5v-8H4zm9 8h5a2 2 0 0 0 2-2v-6h-7v8z"/></svg><span data-i18n="tabGifts">Gift Cards</span></button>
+      </div>
       <div class="jg-search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input type="text" id="gamesSearch" data-i18n-placeholder="searchGame" placeholder="Buscar un juego" autocomplete="off">
         <div class="jg-count"><svg width="16" height="10" viewBox="0 0 32 20" fill="currentColor"><path fill-rule="evenodd" d="M9 1.5h14a7.5 7.5 0 0 1 7.4 6.3l1.1 6.6a4.2 4.2 0 0 1-7.3 3.3L21 14.5H11l-4.2 3.2A4.2 4.2 0 0 1 .5 14.4l1.1-6.6A7.5 7.5 0 0 1 9 1.5zM8 5.5h2v2h2v2h-2v2H8v-2H6v-2h2zM20.2 7a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0zM23.2 10a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0z"/></svg><span id="gamesCount">1</span></div>
       </div>
       <div class="jg-grid" id="gamesList">
+        <div class="jg-vacio" id="giftVacio" style="display:none">🎁 <span data-i18n="giftEmpty">Aquí irán las gift cards</span></div>
         <div class="jg-card" id="openFreeFireShop" data-nombre="free fire">
           <div class="jg-inner">
             <div class="jg-art"><img src="freefire-grande.jpg" alt="" style="object-position:30% center"></div>
@@ -1157,7 +1176,7 @@ var textos = {
     welcomeTitle: "Bienvenido a RIHITO SHOP 👋", welcomeSub: "Compra tus recargas de forma rápida y sencilla.",
     buyButton: "Comprar", cardRechargesTitle: "Recargas", cardRechargesDesc: "Compra diamantes y otras recargas para tus juegos favoritos.",
     cardSecureTitle: "Seguro y rápido", cardSecureDesc: "Tu cuenta y tus compras estarán protegidas.",
-    backHome: "‹ Volver al inicio", gamesTitle: "🎮 Juegos disponibles", comingSoonText: "Próximamente<br>más juegos", searchGame: "Buscar un juego", diamondsLabel: "Diamantes",
+    backHome: "‹ Volver al inicio", gamesTitle: "🎮 Juegos disponibles", comingSoonText: "Próximamente<br>más juegos", searchGame: "Buscar un juego", searchGift: "Buscar una gift card", tabGames: "Juegos", tabGifts: "Gift Cards", giftEmpty: "Aquí irán las gift cards", diamondsLabel: "Diamantes",
     backGames: "‹ Volver a juegos", online: "En línea", step1Label: "ID de jugador", idPlaceholder: "Introduce el ID del jugador",
     verifyText: "Verificar", idErrorMsg: "⚠️ Ingresa un ID válido (solo números).", step2Label: "Elige tu paquete",
     mostPopular: "Más popular", p100Name: "100 Diamantes", p310Name: "310 Diamantes", p520Name: "520 Diamantes",
@@ -1190,7 +1209,7 @@ var textos = {
     welcomeTitle: "Welcome to RIHITO SHOP 👋", welcomeSub: "Buy your top-ups quickly and easily.",
     buyButton: "Buy", cardRechargesTitle: "Top-ups", cardRechargesDesc: "Buy diamonds and other top-ups for your favorite games.",
     cardSecureTitle: "Safe and fast", cardSecureDesc: "Your account and purchases will be protected.",
-    backHome: "‹ Back to home", gamesTitle: "🎮 Available games", comingSoonText: "More games<br>coming soon", searchGame: "Search a game", diamondsLabel: "Diamonds",
+    backHome: "‹ Back to home", gamesTitle: "🎮 Available games", comingSoonText: "More games<br>coming soon", searchGame: "Search a game", searchGift: "Search a gift card", tabGames: "Games", tabGifts: "Gift Cards", giftEmpty: "Gift cards will go here", diamondsLabel: "Diamonds",
     backGames: "‹ Back to games", online: "Online", step1Label: "Player ID", idPlaceholder: "Enter the player ID",
     verifyText: "Verify", idErrorMsg: "⚠️ Enter a valid ID (numbers only).", step2Label: "Choose your package",
     mostPopular: "Most popular", p100Name: "100 Diamonds", p310Name: "310 Diamonds", p520Name: "520 Diamonds",
@@ -1899,14 +1918,29 @@ document.getElementById("backFromGames").addEventListener("click", function() {
 });
 
 var gamesSearchEl = document.getElementById("gamesSearch");
-gamesSearchEl.addEventListener("input", function() {
+var seccionJuegos = "juegos";
+function filtrarJuegos() {
   var q = gamesSearchEl.value.trim().toLowerCase(), visibles = 0;
   document.querySelectorAll("#gamesList .jg-card").forEach(function(c) {
-    var ok = !q || c.getAttribute("data-nombre").indexOf(q) !== -1;
+    var ok = seccionJuegos === "juegos" && (!q || c.getAttribute("data-nombre").indexOf(q) !== -1);
     c.style.display = ok ? "" : "none";
     if (ok) visibles++;
   });
+  document.getElementById("giftVacio").style.display = seccionJuegos === "gift" ? "" : "none";
   document.getElementById("gamesCount").textContent = visibles;
+}
+gamesSearchEl.addEventListener("input", filtrarJuegos);
+document.querySelectorAll(".jg-tab").forEach(function(t) {
+  t.addEventListener("click", function() {
+    document.querySelectorAll(".jg-tab").forEach(function(x) { x.classList.remove("activa"); });
+    t.classList.add("activa");
+    seccionJuegos = t.getAttribute("data-tab");
+    var clave = seccionJuegos === "gift" ? "searchGift" : "searchGame";
+    gamesSearchEl.setAttribute("data-i18n-placeholder", clave);
+    gamesSearchEl.placeholder = textos[idiomaActual][clave];
+    gamesSearchEl.value = "";
+    filtrarJuegos();
+  });
 });
 
 document.getElementById("openFreeFireShop").addEventListener("click", function() {
