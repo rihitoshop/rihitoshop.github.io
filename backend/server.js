@@ -36,10 +36,21 @@ const HLGAMING_REGIONES_PERMITIDAS = ["NA", "US"];
 
 const pool = new Pool({
   connectionString: DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+  ssl: { rejectUnauthorized: false },
+  connectionTimeoutMillis: 10000, // si la base no responde en 10s, falla en vez de quedarse colgado
+  idleTimeoutMillis: 30000,
+  max: 5
 });
 
+// Si una conexion inactiva se cae, que no tumbe todo el servidor
+pool.on('error', err => console.error('Error en el pool de la base de datos:', err.message));
+
 const resend = new Resend(RESEND_API_KEY);
+
+// Aviso en los logs de Render si falta alguna variable importante
+['DATABASE_URL', 'JWT_SECRET', 'RESEND_API_KEY', 'EMAIL_FROM'].forEach(nombre => {
+  if (!process.env[nombre]) console.error('FALTA la variable de entorno: ' + nombre);
+});
 
 // ---------- Crear tablas si no existen ----------
 async function initDb() {
@@ -84,12 +95,28 @@ async function enviarCodigo(email, codigo, tipo) {
     ? `Tu código para verificar tu cuenta es: <strong>${codigo}</strong><br>Este código vence en 15 minutos.`
     : `Tu código para restablecer tu contraseña es: <strong>${codigo}</strong><br>Este código vence en 15 minutos.`;
 
-  await resend.emails.send({
+  // Resend NO lanza excepcion cuando falla: devuelve { data, error }. Hay que revisarlo.
+  const respuesta = await resend.emails.send({
     from: EMAIL_FROM,
     to: email,
     subject: asunto,
     html: `<div style="font-family:sans-serif;font-size:16px">${mensaje}</div>`
   });
+
+  if (respuesta && respuesta.error) {
+    const e = new Error('Resend: ' + (respuesta.error.message || JSON.stringify(respuesta.error)));
+    e.esErrorDeCorreo = true;
+    throw e;
+  }
+}
+
+// Respuesta de error comun para las rutas que envian codigos por correo
+function responderErrorDeCodigo(res, err) {
+  console.error(err);
+  if (err && err.esErrorDeCorreo) {
+    return res.status(502).json({ error: 'No se pudo enviar el correo con el código. Intenta más tarde.' });
+  }
+  return res.status(500).json({ error: 'Error del servidor' });
 }
 
 function firmarToken(usuario) {
@@ -158,8 +185,7 @@ app.post('/api/signup/request-code', async (req, res) => {
     await enviarCodigo(email, codigo, 'signup');
     res.json({ ok: true, message: 'Código enviado al correo' });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Error del servidor' });
+    responderErrorDeCodigo(res, err);
   }
 });
 
@@ -266,8 +292,7 @@ app.post('/api/forgot-password/request-code', async (req, res) => {
     await enviarCodigo(email, codigo, 'reset');
     res.json({ ok: true, message: 'Si el correo existe, se envió un código' });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Error del servidor' });
+    responderErrorDeCodigo(res, err);
   }
 });
 
@@ -306,9 +331,14 @@ app.post('/api/forgot-password/reset', async (req, res) => {
 // SALDO - consultar (usuario logueado)
 // ============================================================
 app.get('/api/me', requireAuth, async (req, res) => {
-  const result = await pool.query('SELECT id, email, balance, avatar_url, username, created_at FROM users WHERE id = $1', [req.usuario.id]);
-  if (result.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
-  res.json(result.rows[0]);
+  try {
+    const result = await pool.query('SELECT id, email, balance, avatar_url, username, created_at FROM users WHERE id = $1', [req.usuario.id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error del servidor' });
+  }
 });
 
 // ============================================================
@@ -414,11 +444,16 @@ app.post('/api/admin/login', (req, res) => {
 // ADMIN - buscar usuario por correo
 // ============================================================
 app.get('/api/admin/user', requireAdmin, async (req, res) => {
-  const { email } = req.query;
-  if (!email) return res.status(400).json({ error: 'Falta el correo' });
-  const result = await pool.query('SELECT id, email, balance, verified, created_at FROM users WHERE email = $1', [email]);
-  if (result.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
-  res.json(result.rows[0]);
+  try {
+    const { email } = req.query;
+    if (!email) return res.status(400).json({ error: 'Falta el correo' });
+    const result = await pool.query('SELECT id, email, balance, verified, created_at FROM users WHERE email = $1', [email]);
+    if (result.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error del servidor' });
+  }
 });
 
 // ============================================================
@@ -472,11 +507,31 @@ async function buscarJugador(uid) {
   const nickname = accountInfo && (accountInfo.AccountName || accountInfo.nickname);
   const regionReal = accountInfo && accountInfo.AccountRegion;
 
-  if (resp.ok && nickname && HLGAMING_REGIONES_PERMITIDAS.includes((regionReal || "").toUpperCase())) {
-    return { tipo: "ok", nickname: nickname, region: regionReal };
+  // Se guarda en los Logs de Render para poder ver que respondio HL Gaming (nunca incluye tu clave)
+  console.log("HL Gaming -> estado HTTP:", resp.status, "| nickname:", nickname || "(ninguno)", "| region:", regionReal || "(ninguna)", "| respuesta:", JSON.stringify(data).slice(0, 400));
+
+  // 1) El servicio fallo, rechazo la clave o se acabo el limite diario
+  if (!resp.ok) {
+    let detalle = "";
+    if (data) {
+      const texto = (typeof data.message === "string" && data.message) || (typeof data.error === "string" && data.error) || "";
+      if (texto) detalle = ": " + texto.slice(0, 120);
+    }
+    return { tipo: "error", status: 502, mensaje: "El servicio de verificación no respondió bien (código " + resp.status + ")" + detalle };
   }
 
-  return { tipo: "error", status: 400, mensaje: "Región no disponible" };
+  // 2) Respondio bien pero no hay jugador con ese ID (o la respuesta vino sin datos)
+  if (!nickname) {
+    return { tipo: "error", status: 404, mensaje: "No se encontró ese ID, o el servicio de verificación no devolvió datos. Intenta de nuevo." };
+  }
+
+  // 3) Jugador encontrado, pero su region no esta permitida en la tienda
+  if (!HLGAMING_REGIONES_PERMITIDAS.includes((regionReal || "").toUpperCase())) {
+    // El cliente solo ve "Región no disponible"; la region real queda en los Logs de Render (linea "HL Gaming ->")
+    return { tipo: "error", status: 400, mensaje: "Región no disponible" };
+  }
+
+  return { tipo: "ok", nickname: nickname, region: regionReal };
 }
 
 app.get("/api/verificar-id/:uid", async function (req, res) {
@@ -502,6 +557,34 @@ app.get("/api/verificar-id/:uid", async function (req, res) {
   }
 
   return res.status(resultado.status || 502).json({ error: resultado.mensaje });
+});
+
+// ============================================================
+// DIAGNOSTICO - abre https://TU-BACKEND.onrender.com/api/health
+// Dice si la base de datos responde y si estan las variables.
+// No muestra ningun valor secreto, solo si existen o no.
+// ============================================================
+app.get('/api/health', async (req, res) => {
+  const estado = {
+    servidor: 'ok',
+    base_de_datos: 'sin probar',
+    variables: {
+      DATABASE_URL: !!DATABASE_URL,
+      JWT_SECRET: !!JWT_SECRET,
+      RESEND_API_KEY: !!RESEND_API_KEY,
+      EMAIL_FROM: !!EMAIL_FROM,
+      HLGAMING_USERUID: !!HLGAMING_USERUID,
+      HLGAMING_APIKEY: !!HLGAMING_APIKEY
+    }
+  };
+  try {
+    await pool.query('SELECT 1');
+    estado.base_de_datos = 'ok';
+    res.json(estado);
+  } catch (err) {
+    estado.base_de_datos = 'ERROR: ' + err.message;
+    res.status(500).json(estado);
+  }
 });
 
 // ---------- Ruta de prueba ----------
