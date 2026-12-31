@@ -234,6 +234,89 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 
 #shopView { display: none; }
 .back-row { margin-bottom: 16px; }
+#walletView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
+#walletView button { font-family: inherit; outline: none; -webkit-tap-highlight-color: transparent; }
+/* ---- Wallet ---- */
+/* ---------- Título (a la derecha queda el espacio del personaje) ---------- */
+.w-head{ min-height:104px; padding-top:6px; margin-top:-12px; }
+.w-head h1{ margin:0; font-size:35px; font-weight:600; letter-spacing:-.5px; color:#eaebef; line-height:1.05; }
+.w-head p{ margin:6px 0 0; font-size:17px; color:#a5a5ad; font-weight:600; }
+
+/* ---------- Tarjeta grande de saldo ---------- */
+.w-card{
+  position:relative; overflow:hidden; border-radius:28px; padding:16px 14px 14px; margin-bottom:12px;
+  border:1.5px solid #4877bf;
+  background:
+    radial-gradient(90% 70% at 88% 38%, rgba(70,130,235,.38) 0%, transparent 70%),
+    linear-gradient(160deg,#283754 0%,#132440 38%,#090f1b 100%);
+  box-shadow:0 0 22px rgba(60,120,230,.22), inset 0 0 30px rgba(60,120,230,.10);
+}
+.w-card::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='73' viewBox='0 0 42 73'%3E%3Cpath d='M21 0 42 12v24L21 48 0 36V12z' fill='none' stroke='%234a78c8' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(to bottom left, black, transparent 65%); mask-image:linear-gradient(to bottom left, black, transparent 65%); }
+.w-card > *{ position:relative; }
+.w-chip{ display:inline-flex; align-items:center; gap:8px; height:28px; padding:0 14px 0 6px; border-radius:999px; background:#2e394d; border:1px solid #2c4061; color:#b6bdc9; font-size:17px; font-weight:600; }
+.w-chip i{ width:20px; height:20px; display:block; }  /* aquí irá el logo (en blanco por ahora) */
+.w-label{ margin-top:20px; font-size:18px; color:#acb4c1; font-weight:600; }
+.w-saldo{ display:flex; align-items:baseline; margin-top:2px; line-height:1; }
+.w-saldo .g{ font-size:58px; font-weight:700; color:#f8fbff; }
+.w-saldo .p{ font-size:32px; font-weight:700; color:#f8fbff; margin-left:1px; }
+.w-slot{ display:flex; align-items:center; gap:9px; height:20px; margin-top:6px; font-size:15px; color:#a9b3c4; font-weight:600; white-space:nowrap; }
+.w-slot .pto{ width:6px; height:6px; border-radius:50%; background:radial-gradient(circle,#d6e8ff 0%,#5fa2ff 55%,#2f78f0 100%); flex:none; }   /* espacio libre (antes: "Paga tus recargas...") */
+
+.w-actions{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:12px; padding:12px 6px 10px; border-radius:20px; background:linear-gradient(90deg,#101c32 0%,#08101c 45%,#05060a 100%); border:1px solid #1a2d52; }
+.w-act{ white-space:nowrap; border:0; background:transparent; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:7px; color:#dadee7; font-size:15px; font-weight:600; }
+.w-act .c{ position:relative; isolation:isolate; width:41px; height:41px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#0f1c2f; border:1px solid #1d3f73; color:#cfe0ff; }
+.w-act .c svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.w-act.on .c{ border-color:transparent; color:#fff; }
+.w-act.on .c::before{ content:""; position:absolute; inset:-1px; border-radius:50%; z-index:-1; background:#3581fb; box-shadow:0 0 14px rgba(53,129,251,.5); animation:llenar .2s ease-out both; }
+@keyframes llenar{ from{ transform:scale(.1); opacity:.6; } to{ transform:scale(1); opacity:1; } }
+
+
+/* Plataforma donde irá la moneda (vacía por ahora) */
+.w-plat{ position:absolute !important; right:18px; top:114px; width:99px; height:28px; pointer-events:none; }
+.w-plat::before{ content:""; position:absolute; left:50%; top:50%; width:116px; height:46px; transform:translate(-50%,-50%); border-radius:50%; border:1px solid rgba(90,140,230,.22); }
+.w-plat::after{ content:""; position:absolute; inset:0; border-radius:50%; border:2px solid #4f86e6; background:radial-gradient(closest-side,rgba(60,120,240,.35),rgba(30,70,160,.25)); box-shadow:0 0 14px rgba(60,120,240,.55), inset 0 0 8px rgba(100,160,255,.4); }
+
+/* ---------- Números del mes ---------- */
+.w-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:12px; padding:12px 0 10px; border-radius:20px; background:#1b212d; border:1px solid #1f2430; }
+.w-stat{ text-align:center; position:relative; }
+.w-stat + .w-stat::before{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:1px; background:#262d3a; }
+.w-stat b{ display:block; font-size:23px; font-weight:700; color:#e4e8f1; line-height:1.1; }
+.w-stat b.verde{ color:#53cda8; }
+.w-stat span{ display:block; margin-top:3px; white-space:nowrap; font-size:13.5px; color:#a2a6af; font-weight:600; }
+
+/* ---------- Gráfica ---------- */
+.w-chart{ position:relative; margin-bottom:18px; padding:14px 14px 12px; border-radius:20px; background:#181b20; border:1px solid #20242b; }
+.w-chart h3{ margin:0 0 6px; font-size:17px; font-weight:600; color:#a2a6af; }
+.w-chart svg{ display:block; width:100%; height:96px; touch-action:none; overflow:visible; }
+.w-tip{ position:absolute; top:10px; right:14px; font-size:14px; color:#cfe0ff; font-weight:600; opacity:0; transition:opacity .15s; background:#0f1c2f; border:1px solid #1d3f73; border-radius:10px; padding:3px 9px; pointer-events:none; }
+.w-tip.on{ opacity:1; }
+
+/* ---------- Últimos movimientos ---------- */
+.w-mhead{ display:flex; align-items:center; justify-content:space-between; margin:0 0 10px; }
+.w-mhead h2{ margin:0; white-space:nowrap; font-size:22px; font-weight:700; color:#eaebef; display:flex; align-items:center; gap:9px; }
+.w-mhead h2::before{ content:""; width:4px; height:20px; border-radius:3px; background:#4db8f0; }
+.w-vertodos{ white-space:nowrap; border:0; background:transparent; color:#7fb4fa; font-size:18px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:3px; padding:4px 0; }
+.w-vertodos svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }
+.w-vertodos.abierto svg{ transform:rotate(-90deg); }
+.w-fecha{ margin:14px 0 8px 6px; font-size:15px; letter-spacing:2px; color:#a2a6af; font-weight:600; text-transform:uppercase; }
+.w-grupo{ border-radius:20px; background:#1b1e23; border:1px solid #20242b; overflow:hidden; }
+.w-mov{ display:flex; align-items:center; gap:12px; padding:12px 14px 12px 12px; }
+.w-mov + .w-mov{ border-top:1px solid #292c33; margin:0 14px; padding-left:0; padding-right:0; }
+.w-ico{ flex:none; width:36px; height:36px; border-radius:11px; background:#23282e; border:1px solid #2a3038; display:flex; align-items:center; justify-content:center; color:#cdd3dc; }
+.w-ico svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.w-mtxt{ flex:1; min-width:0; }
+.w-mtxt b{ display:block; font-size:18px; font-weight:600; color:#eaebf0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.w-mtxt span{ display:block; margin-top:1px; font-size:15px; color:#a2a6af; font-weight:600; }
+.w-mmonto{ text-align:right; }
+.w-mmonto b{ display:block; font-size:19px; font-weight:700; color:#eaebf0; }
+.w-mmonto b.mas{ color:#4fd1a5; }
+.w-mmonto span{ display:block; margin-top:1px; font-size:15px; color:#a2a6af; font-weight:600; }
+.w-lista{ min-height:120px; }
+
+
+
 /* ---- Mis órdenes / Depósitos ---- */
 #ordenesView, #depositosView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
 #ordenesView button, #depositosView button { font-family: inherit; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -892,6 +975,45 @@ body.light .header::before, body.light .header::after { opacity: .1; }
       </div>
       <!-- Aqui iran las ordenes (por ahora solo queda el espacio) -->
       <div class="ov-lista"></div>
+    </div>
+
+    <div id="walletView">
+<div class="w-head">
+    <h1>Mi Wallet</h1>
+    <p>Tu saldo y tus movimientos.</p>
+  </div>
+
+  <section class="w-card">
+    <div class="w-plat"></div>
+    <div class="w-chip"><i></i>Crédito</div>
+    <div class="w-label">Saldo disponible</div>
+    <div class="w-saldo"><span class="g" id="saldoG">0</span><span class="p" id="saldoP">.00</span></div>
+    <div class="w-slot"><i class="pto"></i>Paga tus recargas al instante</div>
+    <div class="w-actions" id="acciones">
+      <button type="button" class="w-act on"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>
+      <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span>Enviar</button>
+      <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5"/><path d="M12 8C10.5 8 8.2 7 8.2 5.5S10 3.8 12 8c2-4.2 3.8-3.5 3.8-2.5S13.5 8 12 8z"/></svg></span>Canjear</button>
+      <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg></span>Depósitos</button>
+    </div>
+  </section>
+
+  <section class="w-stats">
+    <div class="w-stat"><b class="verde" id="stEntro">+$0.00</b><span id="stEntroL">Entró en diciembre</span></div>
+    <div class="w-stat"><b id="stGasto">-$0.00</b><span>Gastado</span></div>
+    <div class="w-stat"><b id="stMov">0</b><span>Movimientos</span></div>
+  </section>
+
+  <section class="w-chart" id="chartCard">
+    <h3>Tu saldo en los últimos 15 días</h3>
+    <div class="w-tip" id="tip"></div>
+    <svg id="chart" viewBox="0 0 300 96" preserveAspectRatio="none"></svg>
+  </section>
+
+  <div class="w-mhead">
+    <h2>Últimos movimientos</h2>
+    <button type="button" class="w-vertodos" id="verTodos"><span id="verTxt">Ver todos</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="w-lista" id="lista"><!-- Aquí saldrán tus compras --></div>
     </div>
 
     <div id="depositosView">
@@ -1898,6 +2020,130 @@ function marcarNavActivo(btn) {
   if (btn) btn.classList.add("active");
 }
 
+function irAWallet() {
+  marcarNavActivo(document.getElementById("navWalletBtn"));
+  sideMenu.classList.remove("show");
+  profileMenu.classList.remove("show");
+  ordersMenu.classList.remove("show");
+  ocultarTodasLasVistas();
+  document.getElementById("walletView").style.display = "block";
+  bottomNav.style.display = "flex";
+  window.scrollTo(0, 0);
+}
+document.getElementById("navWalletBtn").addEventListener("click", irAWallet);
+(function(){
+var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var dinero=function(n){ return "$"+n.toFixed(2); };
+
+// ----- Datos: aquí llegarán tus compras y depósitos reales -----
+// { tipo:"compra"|"deposito", nombre:"400 Robux", fecha:Date, monto:4.05 }
+var movimientos=[];
+var expandido=false;
+
+function saldoHasta(fin){
+  var s=0; movimientos.forEach(function(m){ if(m.fecha<=fin) s += m.tipo==="deposito" ? m.monto : -m.monto; }); return s;
+}
+function mismoMes(f,a){ return f.getMonth()===a.getMonth() && f.getFullYear()===a.getFullYear(); }
+
+function pintarSaldo(){
+  var s=saldoHasta(new Date()), t=Math.abs(s).toFixed(2).split(".");
+  document.getElementById("saldoG").textContent=(s<0?"-":"")+t[0];
+  document.getElementById("saldoP").textContent="."+t[1];
+}
+function pintarNumeros(){
+  var hoy=new Date(), entro=0, gasto=0, compras=0;
+  movimientos.forEach(function(m){
+    if(mismoMes(m.fecha,hoy)){ if(m.tipo==="deposito") entro+=m.monto; else gasto+=m.monto; }
+    if(m.tipo==="compra") compras++;
+  });
+  document.getElementById("stEntro").textContent="+"+dinero(entro);
+  document.getElementById("stEntroL").textContent="Entró en "+MESES[hoy.getMonth()];
+  document.getElementById("stGasto").textContent="-"+dinero(gasto);
+  document.getElementById("stMov").textContent=compras;
+}
+
+// ----- Gráfica de los últimos 15 días -----
+var puntos=[];
+function pintarGrafica(){
+  var svg=document.getElementById("chart"), W=300, H=96, pad=8, n=15, hoy=new Date(), vals=[];
+  puntos=[];
+  for(var i=n-1;i>=0;i--){
+    var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-i,23,59,59);
+    vals.push({fecha:d, v:Math.max(0,saldoHasta(d))});
+  }
+  var max=Math.max.apply(null,vals.map(function(p){return p.v;})); if(max<=0) max=1;
+  vals.forEach(function(p,k){ p.x=pad+(W-2*pad)*k/(n-1); p.y=H-pad-(H-2*pad-6)*(p.v/max); puntos.push(p); });
+  // curva suave
+  var d="M"+puntos[0].x+" "+puntos[0].y;
+  for(var k=1;k<puntos.length;k++){ var a=puntos[k-1], b=puntos[k], cx=(a.x+b.x)/2; d+=" C"+cx+" "+a.y+" "+cx+" "+b.y+" "+b.x+" "+b.y; }
+  var ult=puntos[puntos.length-1];
+  svg.innerHTML='<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".35"/><stop offset="1" stop-color="#2f7bff" stop-opacity="0"/></linearGradient></defs>'
+   +'<path d="'+d+' L'+ult.x+" "+H+' L'+puntos[0].x+" "+H+' Z" fill="url(#gr)"/>'
+   +'<path d="'+d+'" fill="none" stroke="#3b8bff" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+   +'<line id="mk" x1="0" x2="0" y1="0" y2="'+H+'" stroke="#3b8bff" stroke-opacity=".35" stroke-dasharray="3 3" style="display:none" vector-effect="non-scaling-stroke"/>'
+   +'<circle id="pt" cx="'+ult.x+'" cy="'+ult.y+'" r="5" fill="#2f6df0" stroke="#7fb4fa" stroke-width="3" stroke-opacity=".35" vector-effect="non-scaling-stroke"/>';
+}
+(function(){
+  var svg=document.getElementById("chart"), tip=document.getElementById("tip");
+  function mover(e){
+    if(!puntos.length) return;
+    var r=svg.getBoundingClientRect(), x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*300, mejor=puntos[0];
+    puntos.forEach(function(p){ if(Math.abs(p.x-x)<Math.abs(mejor.x-x)) mejor=p; });
+    var pt=document.getElementById("pt"), mk=document.getElementById("mk");
+    pt.setAttribute("cx",mejor.x); pt.setAttribute("cy",mejor.y);
+    mk.setAttribute("x1",mejor.x); mk.setAttribute("x2",mejor.x); mk.style.display="";
+    tip.textContent=mejor.fecha.getDate()+" "+MESES[mejor.fecha.getMonth()].slice(0,3)+" · "+dinero(mejor.v); tip.classList.add("on");
+  }
+  function soltar(){ tip.classList.remove("on"); var mk=document.getElementById("mk"); if(mk) mk.style.display="none";
+    if(puntos.length){ var u=puntos[puntos.length-1], pt=document.getElementById("pt"); pt.setAttribute("cx",u.x); pt.setAttribute("cy",u.y); } }
+  svg.addEventListener("pointermove",mover); svg.addEventListener("pointerdown",mover);
+  svg.addEventListener("pointerleave",soltar); svg.addEventListener("pointerup",soltar);
+})();
+
+// ----- Últimos movimientos -----
+var ICO={
+  compra:'<svg viewBox="0 0 24 24"><path d="M5 8.5h14l-1 11a1.5 1.5 0 0 1-1.5 1.4h-9A1.5 1.5 0 0 1 6 19.5z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/><path d="M9 13.2c.7.9 1.7 1.3 3 1.3s2.3-.4 3-1.3"/></svg>',
+  deposito:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 8v8M8 12h8"/></svg>'
+};
+function pintarLista(){
+  var cont=document.getElementById("lista");
+  var orden=movimientos.slice().sort(function(a,b){return b.fecha-a.fecha;});
+  if(!expandido) orden=orden.slice(0,6);
+  // saldo después de cada movimiento
+  var html="", dia="", abierto=false;
+  orden.forEach(function(m){
+    var k=m.fecha.getFullYear()+"-"+m.fecha.getMonth()+"-"+m.fecha.getDate();
+    if(k!==dia){ if(abierto) html+="</div>"; dia=k; abierto=true;
+      html+='<div class="w-fecha">'+m.fecha.getDate()+" de "+MESES[m.fecha.getMonth()]+'</div><div class="w-grupo">'; }
+    var hh=("0"+m.fecha.getHours()).slice(-2)+":"+("0"+m.fecha.getMinutes()).slice(-2);
+    var dep=m.tipo==="deposito";
+    html+='<div class="w-mov"><div class="w-ico">'+ICO[m.tipo]+'</div><div class="w-mtxt"><b>'+(dep?"Depósito de "+dinero(m.monto):"Compra "+m.nombre)+'</b><span>'+(dep?"Depósito":"Compra")+' · '+hh+'</span></div>'
+      +'<div class="w-mmonto"><b class="'+(dep?"mas":"")+'">'+(dep?"+":"-")+dinero(m.monto)+'</b><span>Saldo '+dinero(saldoHasta(m.fecha))+'</span></div></div>';
+  });
+  if(abierto) html+="</div>";
+  cont.innerHTML=html;
+}
+function pintarTodo(){ pintarSaldo(); pintarNumeros(); pintarGrafica(); pintarLista(); }
+
+document.getElementById("verTodos").addEventListener("click",function(){
+  expandido=!expandido;
+  document.getElementById("verTxt").textContent=expandido?"Ver menos":"Ver todos";
+  this.classList.toggle("abierto",expandido);
+  pintarLista();
+});
+
+// ----- Botones redondos: se llenan de azul (todavía no hacen nada más) -----
+document.querySelectorAll(".w-act").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".w-act").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+  });
+});
+
+pintarTodo();
+window.RihitoWallet={ poner:function(lista){ movimientos=(lista||[]).map(function(m){ return {tipo:m.tipo,nombre:m.nombre||'',monto:Number(m.monto),fecha:new Date(m.fecha)}; }); pintarTodo(); } };
+})();
+
 document.getElementById("navProfileBtn").addEventListener("click", function() {
   marcarNavActivo(this);
   abrirPerfil();
@@ -1918,6 +2164,7 @@ var shopView = document.getElementById("shopView");
 var bottomNav = document.getElementById("bottomNav");
 
 function ocultarTodasLasVistas() {
+  document.getElementById("walletView").style.display = "none";
   document.getElementById("ordenesView").style.display = "none";
   document.getElementById("depositosView").style.display = "none";
   document.querySelector(".header").style.display = "";
