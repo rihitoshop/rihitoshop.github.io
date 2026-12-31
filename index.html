@@ -319,6 +319,67 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 
 
 
+#depositarView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+#depositarView button, #depositarView input { font-family: inherit; outline: none; }
+#depositarView *, #depositarView *::before, #depositarView *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.dp { margin: -25px -11px 0; padding-bottom: 110px; }
+/* ---- Depositar ---- */
+/* Barra de arriba */
+.dp-bar{ display:flex; align-items:center; gap:14px; height:59px; padding:0 12px 0 11px; border-radius:24px;
+  background:linear-gradient(180deg,#1e252f 0%,#181d23 100%); border:1px solid #2a323d; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.dp-back{ flex:none; width:36px; height:36px; border-radius:50%; border:1px solid #2c3440; background:#161a20; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.dp-back svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.dp-bar h1{ margin:0; font-size:26px; font-weight:700; letter-spacing:-.3px; color:#f1f2f6; }
+
+.dp-body{ padding:0 8px; }
+
+/* Tarjeta del monto */
+.dp-monto{ margin-top:12px; padding:14px 15px 12px; border-radius:26px; background:linear-gradient(180deg,#1b2026 0%,#1d2027 100%); border:1px solid #262b33; position:relative; }
+.dp-fila1{ display:flex; justify-content:space-between; align-items:center; font-size:16px; color:#a3a9b3; font-weight:500; }
+.dp-fila1 b{ font-weight:500; color:#a8aeb9; }
+.dp-selector{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+.dp-mm{ flex:none; width:43px; height:43px; border-radius:50%; border:0; background:#34373c; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:background .15s; }
+.dp-mm:active{ background:#41454b; }
+.dp-mm svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; }
+.dp-num{ display:flex; align-items:baseline; justify-content:center; gap:8px; }
+.dp-num input{ -webkit-text-fill-color:#fff; opacity:1; text-rendering:geometricPrecision; -webkit-font-smoothing:antialiased; transform:none; filter:none; text-shadow:none; width:2.2ch; min-width:1.2ch; max-width:200px; border:0; background:transparent; color:#fff; font-size:56px; font-weight:700; text-align:center; padding:0; line-height:1; }
+.dp-num input::-webkit-outer-spin-button,.dp-num input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.dp-num span{ font-size:20px; font-weight:700; color:#a3a9b3; }
+.dp-pagas{ text-align:center; margin-top:2px; font-size:17px; color:#c9ced6; font-weight:500; }
+.dp-pagas b{ color:#fff; font-weight:700; }
+.dp-min{ display:none; text-align:center; margin-top:2px; font-size:14px; color:#ff4d4d; font-weight:600; }
+.dp-pay:disabled{ opacity:.45; box-shadow:none; cursor:default; }
+.dp-chips{ display:flex; justify-content:center; gap:7px; margin-top:10px; }
+.dp-chip{ width:41px; height:41px; border-radius:50%; border:0; background:#2d3035; color:#dfe2e8; font-size:18px; font-weight:600; cursor:pointer; padding:0; }
+.dp-chip.on{ background:linear-gradient(180deg,#2d7bff 0%,#0f55f0 100%); color:#fff; box-shadow:0 0 14px rgba(35,100,255,.55); }
+
+/* Cómo vas a pagar */
+.dp-h2{ display:flex; align-items:center; gap:9px; margin:24px 0 10px 1px; font-size:22px; font-weight:600; color:#eceef3; }
+.dp-h2::before{ content:""; width:4px; height:17px; border-radius:3px; background:linear-gradient(90deg,#2a74ff 0%,#9cc4ff 50%,#2a74ff 100%); }
+.dp-met{ position:relative; display:flex; align-items:center; gap:13px; width:100%; height:60px; margin-bottom:8px; padding:0 14px 0 17px; border-radius:20px; background:#181b20; border:1.5px solid #2a2d32; color:#fff; text-align:left; cursor:pointer; }
+.dp-met.on{ border-color:#1f5fe0; box-shadow:0 0 18px rgba(35,95,230,.45), inset 0 0 10px rgba(30,90,220,.12); }
+.dp-ic{ flex:none; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:800; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55), 0 0 0 1px rgba(0,0,0,.2); }
+.dp-ic.cup{ background:radial-gradient(circle at 35% 25%,#6aa5ff,#1b4fd0); }
+.dp-ic.mov{ background:radial-gradient(circle at 35% 25%,#5fd0f0,#1788c9); }
+.dp-ic.usdt{ background:radial-gradient(circle at 35% 25%,#58c9a2,#1e9b73); font-size:15px; }
+.dp-ic svg{ width:15px; height:15px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.dp-mt{ flex:1; min-width:0; }
+.dp-mt b{ display:block; font-size:18px; font-weight:600; line-height:1.1; color:#f2f3f7; }
+.dp-mt span{ display:flex; align-items:center; gap:5px; margin-top:2px; font-size:15px; color:#a3a8b0; font-weight:500; white-space:nowrap; }
+.dp-mt span svg{ width:13px; height:13px; fill:none; stroke:#a3a8b0; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.dp-radio{ flex:none; width:21px; height:21px; border-radius:50%; border:1.5px solid #34373c; background:#191c21; display:flex; align-items:center; justify-content:center; }
+.dp-met.on .dp-radio{ border-color:transparent; background:#2a74ff; }
+.dp-radio svg{ width:12px; height:12px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; display:none; }
+.dp-met.on .dp-radio svg{ display:block; }
+
+/* Barra de abajo */
+.dp-foot{ position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; align-items:center; justify-content:space-between; height:84px; padding:0 15px 8px 15px; background:#181b20; border-top:1px solid #20242a; }
+.dp-rec>span{ display:block; font-size:16px; color:#a3a8b0; font-weight:500; }
+.dp-rec b{ display:block; font-size:28px; font-weight:700; line-height:1.1; }
+.dp-rec b i{ font-style:normal; font-size:17px; margin-left:3px; }
+.dp-pay{ white-space:nowrap; width:170px; height:48px; border-radius:16px; border:0; color:#fff; font-size:18px; font-weight:700; cursor:pointer; background:linear-gradient(180deg,#2677ff 0%,#0b5bfd 100%); box-shadow:0 0 18px rgba(30,100,255,.55), inset 0 0 0 1px rgba(120,170,255,.35); }
+.dp-pay:active{ transform:scale(.98); }
+
 /* ---- Mis órdenes / Depósitos ---- */
 #ordenesView, #depositosView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
 #ordenesView button, #depositosView button { font-family: inherit; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -992,7 +1053,7 @@ body.light .header::before, body.light .header::after { opacity: .1; }
     <div class="w-saldo"><span class="g" id="saldoG">0</span><span class="p" id="saldoP">.00</span></div>
     <div class="w-slot"><i class="pto"></i>Paga tus recargas al instante</div>
     <div class="w-actions" id="acciones">
-      <button type="button" class="w-act on"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>
+      <button type="button" class="w-act on" id="wAnadir"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>
       <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span>Enviar</button>
       <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5"/><path d="M12 8C10.5 8 8.2 7 8.2 5.5S10 3.8 12 8c2-4.2 3.8-3.5 3.8-2.5S13.5 8 12 8z"/></svg></span>Canjear</button>
       <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg></span>Depósitos</button>
@@ -1018,6 +1079,58 @@ body.light .header::before, body.light .header::after { opacity: .1; }
   <div class="w-lista" id="lista"><!-- Aquí saldrán tus compras --></div>
     </div>
 
+    <div id="depositarView">
+<div class="dp">
+  <div class="dp-bar">
+    <button type="button" class="dp-back" id="dpBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h1>Depositar</h1>
+  </div>
+
+  <div class="dp-body">
+    <section class="dp-monto">
+      <div class="dp-fila1"><span>¿Cuánto quieres cargar?</span><b>Tienes $<span id="dpSaldo">0</span></b></div>
+      <div class="dp-selector">
+        <button type="button" class="dp-mm" id="dpMenos" aria-label="Menos"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <div class="dp-num"><input id="dpInput" type="text" inputmode="decimal" autocomplete="off" value="10"><span>$</span></div>
+        <button type="button" class="dp-mm" id="dpMas" aria-label="Más"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+            <div class="dp-min" id="dpMin">Mínimo 1$</div>
+      <div class="dp-chips" id="dpChips">
+        <button type="button" class="dp-chip" data-v="1">1</button>
+        <button type="button" class="dp-chip" data-v="5">5</button>
+        <button type="button" class="dp-chip on" data-v="10">10</button>
+        <button type="button" class="dp-chip" data-v="25">25</button>
+        <button type="button" class="dp-chip" data-v="50">50</button>
+      </div>
+    </section>
+
+    <h2 class="dp-h2">¿Cómo vas a pagar?</h2>
+
+    <div id="dpMets">
+      <button type="button" class="dp-met" data-m="cup">
+        <span class="dp-ic cup">CUP</span>
+        <span class="dp-mt"><b>Transferencia CUP</b><span><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Transfermóvil o Enzona</span></span>
+        <span class="dp-radio"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+      </button>
+      <button type="button" class="dp-met on" data-m="mov">
+        <span class="dp-ic mov"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7.5c1.2-1 2.8-1 4 0M11 10c.7-.5 1.3-.5 2 0M12 18h.01"/></svg></span>
+        <span class="dp-mt"><b>Saldo móvil</b><span><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.500-11.500H12z"/></svg>Desde tu línea Cubacel</span></span>
+        <span class="dp-radio"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+      </button>
+      <button type="button" class="dp-met" data-m="usdt">
+        <span class="dp-ic usdt">₮</span>
+        <span class="dp-mt"><b>USDT</b><span><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 18h.01"/></svg>Red BEP20</span></span>
+        <span class="dp-radio"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+      </button>
+    </div>
+  </div>
+<div class="dp-foot">
+  <div class="dp-rec"><span>Recibes</span><b><span id="dpRecibes">10</span><i>$</i></b></div>
+  <button type="button" class="dp-pay" id="dpPagar">Pagar 10.00 USDT</button>
+</div>
+</div>
+    </div>
+
     <div id="depositosView">
       <div class="ov-dep-bar">
         <button type="button" class="ov-dep-back" id="ovDepBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -1028,7 +1141,7 @@ body.light .header::before, body.light .header::after { opacity: .1; }
           <button type="button" id="ovBtnCompras2">Compras</button>
           <button type="button" class="on">Depósitos</button>
         </div>
-        <button type="button" class="ov-btn-dep"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Depositar</button>
+        <button type="button" class="ov-btn-dep" id="ovBtnDepositar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Depositar</button>
       </div>
       <div class="ov-stats">
         <div class="ov-stat"><svg viewBox="0 0 24 24"><path d="M18.8 7.1V5a2 2 0 0 0-2-2H3A2.2 2.2 0 0 0 .8 5.2v13.6A2.2 2.2 0 0 0 3 21h15.8a2.2 2.2 0 0 0 2.2-2.2V16"/><path d="M.8 7.1H19a2 2 0 0 1 2 2v2.7"/><rect x="14.3" y="11.8" width="7.6" height="4.1" rx="2.05"/></svg><b>$0.00</b><span>Cargados</span></div>
@@ -2146,6 +2259,60 @@ pintarTodo();
 window.RihitoWallet={ poner:function(lista){ movimientos=(lista||[]).map(function(m){ return {tipo:m.tipo,nombre:m.nombre||'',monto:Number(m.monto),fecha:new Date(m.fecha)}; }); pintarTodo(); } };
 })();
 
+(function(){
+var monto=10, metodo="mov";
+var inp=document.getElementById("dpInput");
+function fmt(v){ return (Math.round(v*100)/100).toString(); }
+function ancho(){ var n=Math.max(inp.value.length,1); inp.style.fontSize=(n<=6?56:44)+"px"; inp.style.width=(n+.25)+"ch"; }
+function pintar(){
+  var ok=monto>=1;
+  document.getElementById("dpMin").style.display=ok?"none":"block";
+  document.querySelector(".dp-monto").classList.toggle("bajo",!ok);
+  document.getElementById("dpRecibes").textContent=fmt(monto);
+  var pay=document.getElementById("dpPagar"); pay.textContent="Pagar"; pay.disabled=!ok;
+  document.querySelectorAll(".dp-chip").forEach(function(c){ c.classList.toggle("on", Number(c.dataset.v)===monto); });
+}
+function poner(v){ v=Number(v); if(!(v>=0)) v=0; if(v>10000) v=10000; monto=Math.round(v*100)/100; inp.value=fmt(monto); ancho(); pintar(); }
+document.getElementById("dpMenos").addEventListener("click",function(){ poner(Math.max(0,monto-1)); });
+document.getElementById("dpMas").addEventListener("click",function(){ poner(monto+1); });
+document.querySelectorAll(".dp-chip").forEach(function(c){ c.addEventListener("click",function(){ poner(c.dataset.v); }); });
+// Al escribir: se acepta 0.30, 2.5, etc. y el número siempre se ve completo
+inp.addEventListener("input",function(){
+  var t=inp.value.replace(",",".").replace(/[^0-9.]/g,"");
+  var i=t.indexOf("."); if(i>=0) t=t.slice(0,i+1)+t.slice(i+1).replace(/\./g,"").slice(0,2);
+  inp.value=t; ancho();
+  var v=parseFloat(t); monto=isNaN(v)?0:Math.min(v,10000); pintar();
+});
+inp.addEventListener("blur",function(){ poner(monto); });
+inp.addEventListener("focus",function(){ inp.select(); });
+document.querySelectorAll(".dp-met").forEach(function(b){
+  b.addEventListener("click",function(){
+    metodo=b.dataset.m;
+    document.querySelectorAll(".dp-met").forEach(function(x){ x.classList.toggle("on",x===b); });
+  });
+});
+document.getElementById("dpPagar").addEventListener("click",function(){
+  if(monto<1) return;
+  var nombres={usdt:"USDT",cup:"Transferencia CUP",mov:"Saldo móvil"};
+  var mensaje="Hola me interesa comprar "+fmt(monto)+" de crédito por "+nombres[metodo];
+  window.open("https://wa.me/5351557831?text="+encodeURIComponent(mensaje),"_blank");
+});
+var origen="wallet";
+function saldoActual(){ var n=parseFloat(String(document.getElementById("credit").innerText).replace(/[^0-9.\-]/g,"")); return isNaN(n)?0:n; }
+window.irADepositar=function(desde){
+  origen=desde||"wallet";
+  ocultarTodasLasVistas();
+  document.getElementById("dpSaldo").textContent=fmt(saldoActual());
+  document.getElementById("depositarView").style.display="block";
+  document.querySelector(".header").style.display="none";
+  bottomNav.style.display="none";
+  window.scrollTo(0,0);
+};
+document.getElementById("wAnadir").addEventListener("click",function(){ irADepositar("wallet"); });
+document.getElementById("ovBtnDepositar").addEventListener("click",function(){ irADepositar("depositos"); });
+document.getElementById("dpBack").addEventListener("click",function(){ if(origen==="depositos") irADepositos(); else irAWallet(); });
+ancho(); pintar();
+})();
 document.getElementById("navProfileBtn").addEventListener("click", function() {
   marcarNavActivo(this);
   abrirPerfil();
@@ -2167,6 +2334,7 @@ var bottomNav = document.getElementById("bottomNav");
 
 function ocultarTodasLasVistas() {
   document.getElementById("walletView").style.display = "none";
+  document.getElementById("depositarView").style.display = "none";
   document.getElementById("ordenesView").style.display = "none";
   document.getElementById("depositosView").style.display = "none";
   document.querySelector(".header").style.display = "";
