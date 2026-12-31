@@ -247,8 +247,10 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
   position:relative; overflow:hidden; border-radius:28px; padding:16px 14px 14px; margin-bottom:12px;
   border:1.5px solid #4877bf;
   background:
-    radial-gradient(90% 70% at 88% 38%, rgba(70,130,235,.38) 0%, transparent 70%),
-    linear-gradient(160deg,#283754 0%,#132440 38%,#090f1b 100%);
+    linear-gradient(180deg, transparent 40%, rgba(4,6,11,.88) 80%, #04060b 100%),
+    radial-gradient(70% 45% at 4% 92%, rgba(22,50,100,.55) 0%, transparent 100%),
+    radial-gradient(90% 60% at 90% 22%, rgba(60,125,225,.60) 0%, transparent 72%),
+    linear-gradient(160deg,#283754 0%,#132440 45%,#0a1020 100%);
   box-shadow:0 0 22px rgba(60,120,230,.22), inset 0 0 30px rgba(60,120,230,.10);
 }
 .w-card::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
@@ -264,7 +266,7 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 .w-slot{ display:flex; align-items:center; gap:9px; height:20px; margin-top:6px; font-size:15px; color:#a9b3c4; font-weight:600; white-space:nowrap; }
 .w-slot .pto{ width:6px; height:6px; border-radius:50%; background:radial-gradient(circle,#d6e8ff 0%,#5fa2ff 55%,#2f78f0 100%); flex:none; }   /* espacio libre (antes: "Paga tus recargas...") */
 
-.w-actions{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:12px; padding:12px 6px 10px; border-radius:20px; background:linear-gradient(90deg,#101c32 0%,#08101c 45%,#05060a 100%); border:1px solid #1a2d52; }
+.w-actions{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:12px; padding:12px 6px 10px; border-radius:20px; background:linear-gradient(90deg,rgba(24,55,108,.45) 0%,rgba(0,0,0,0) 38%); border:1px solid #1a2d52; }
 .w-act{ white-space:nowrap; border:0; background:transparent; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:7px; color:#dadee7; font-size:15px; font-weight:600; }
 .w-act .c{ position:relative; isolation:isolate; width:41px; height:41px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#0f1c2f; border:1px solid #1d3f73; color:#cfe0ff; }
 .w-act .c svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -282,7 +284,7 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 .w-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:12px; padding:12px 0 10px; border-radius:20px; background:#1b212d; border:1px solid #1f2430; }
 .w-stat{ text-align:center; position:relative; }
 .w-stat + .w-stat::before{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:1px; background:#262d3a; }
-.w-stat b{ display:block; font-size:23px; font-weight:700; color:#e4e8f1; line-height:1.1; }
+.w-stat b{ display:block; font-size:20px; font-weight:700; color:#e4e8f1; line-height:1.1; }
 .w-stat b.verde{ color:#53cda8; }
 .w-stat span{ display:block; margin-top:3px; white-space:nowrap; font-size:13.5px; color:#a2a6af; font-weight:600; }
 
@@ -295,7 +297,7 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 
 /* ---------- Últimos movimientos ---------- */
 .w-mhead{ display:flex; align-items:center; justify-content:space-between; margin:0 0 10px; }
-.w-mhead h2{ margin:0; white-space:nowrap; font-size:22px; font-weight:700; color:#eaebef; display:flex; align-items:center; gap:9px; }
+.w-mhead h2{ margin:0; white-space:nowrap; font-size:19px; font-weight:700; color:#eaebef; display:flex; align-items:center; gap:9px; }
 .w-mhead h2::before{ content:""; width:4px; height:20px; border-radius:3px; background:#4db8f0; }
 .w-vertodos{ white-space:nowrap; border:0; background:transparent; color:#7fb4fa; font-size:18px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:3px; padding:4px 0; }
 .w-vertodos svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }
