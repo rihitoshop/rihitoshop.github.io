@@ -501,6 +501,67 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 .cj-paso i{ flex:none; width:26px; height:26px; border-radius:9px; background:linear-gradient(180deg,#2d7bff,#1257e6); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:15px; font-weight:700; }
 .cj-nota{ margin:14px 0 0; text-align:center; font-size:15px; color:#a3a9b3; font-weight:500; }
 
+#notifView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+#notifView button { font-family: inherit; outline: none; }
+#notifView *, #notifView *::before, #notifView *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* ---- Notificaciones ---- */
+.nt{ margin:-25px -11px 0; padding:0 7px 60px; }
+.nt-bar{ display:flex; align-items:center; gap:14px; height:59px; padding:0 12px 0 11px; border-radius:24px; background:linear-gradient(180deg,#1e252f 0%,#181d23 100%); border:1px solid #2a323d; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.nt-back{ flex:none; width:36px; height:36px; border-radius:50%; border:1px solid #2c3440; background:#161a20; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.nt-back svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.nt-bar h1{ margin:0; font-size:26px; font-weight:700; letter-spacing:-.3px; color:#f1f2f6; }
+
+/* Filtros */
+.nt-tabs{ display:flex; gap:9px; overflow-x:auto; margin:14px -7px 0; padding:2px 7px 4px 15px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.nt-tabs::-webkit-scrollbar{ display:none; }
+.nt-tab{ position:relative; isolation:isolate; flex:none; display:flex; align-items:center; gap:8px; height:35px; padding:0 9px 0 11px; border-radius:12px; border:1px solid #2a2e36; background:#181b21; color:#d6dae2; font-size:18px; font-weight:700; cursor:pointer; }
+.nt-tab svg{ width:18px; height:18px; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.nt-tab .n{ min-width:22px; height:22px; padding:0 6px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:#282c34; color:#e6e8ee; font-size:14px; font-weight:700; }
+.nt-tab.on{ border-color:transparent; color:#fff; box-shadow:0 0 16px rgba(45,120,255,.40); }
+.nt-tab.on::before{ content:""; position:absolute; inset:-1px; border-radius:12px; z-index:-1; background:linear-gradient(180deg,#4a98ff 0%,#1f63e6 100%); }
+.nt-tab.on svg{ stroke:#fff !important; }
+.nt-tab.on .n{ background:rgba(255,255,255,.25); color:#fff; }
+
+/* Secciones */
+.nt-sec{ margin:22px 0 10px 4px; font-size:23px; font-weight:700; letter-spacing:-.2px; color:#e9ebf0; }
+.nt-item{ position:relative; display:flex; align-items:center; gap:13px; margin-bottom:9px; padding:11px 12px 11px 12px; background:#1a1d23;
+  clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px)); }
+.nt-item::before{ content:""; position:absolute; inset:0; background:#262a31; clip-path:inherit; z-index:0; }
+.nt-item::after{ content:""; position:absolute; inset:1px; background:#1a1d23; clip-path:polygon(0 0,calc(100% - 12.5px) 0,100% 12.5px,100% 100%,12.5px 100%,0 calc(100% - 12.5px)); z-index:0; }
+.nt-item > *{ position:relative; z-index:1; }
+.nt-ico{ flex:none; width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.14); }
+.nt-ico svg{ width:21px; height:21px; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.nt-ico.verde{ background:linear-gradient(160deg,#2fd46c,#0e9f4a); }
+.nt-ico.azul{ background:linear-gradient(160deg,#3f8dff,#1c57e0); }
+.nt-ico.celeste{ background:linear-gradient(160deg,#59bdff,#2a7df0); }
+.nt-ico.naranja{ background:linear-gradient(160deg,#ffc247,#f2920f); }
+.nt-txt{ flex:1; min-width:0; }
+.nt-fila{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.nt-fila b{ font-size:17px; font-weight:700; color:#f0f1f5; line-height:1.15; }
+.nt-fila span{ flex:none; font-size:13.5px; white-space:nowrap; color:#a0a6b1; font-weight:500; }
+.nt-txt p{ margin:2px 0 0; font-size:15px; line-height:1.22; color:#9da4b0; font-weight:500; }
+.nt-flecha{ flex:none; width:18px; height:18px; fill:none; stroke:#aab0ba; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.nt-vacio{ margin:50px 0; text-align:center; font-size:18px; color:#8a919c; font-weight:500; }
+
+
+#notifButton { position: relative; }
+.hd-punto { display: none; position: absolute; top: 5px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: #3b8bff; box-shadow: 0 0 8px 2px rgba(59,139,255,.85); border: 1.5px solid #151a24; pointer-events: none; }
+#notifButton.nuevo .hd-punto { display: block; }
+body.light .hd-punto { border-color: #f1f3f6; }
+body.light .nt-bar { background: #ffffff; border-color: #e3e8ee; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+body.light .nt-back { background: #f1f3f6; border-color: #e3e8ee; color: #111; }
+body.light .nt-bar h1, body.light .nt-sec { color: #111; }
+body.light .nt-tab { background: #ffffff; border-color: #dde3ea; color: #333; }
+body.light .nt-tab .n { background: #eef1f5; color: #333; }
+body.light .nt-tab.on { color: #fff; border-color: transparent; }
+body.light .nt-tab.on .n { background: rgba(255,255,255,.25); color: #fff; }
+body.light .nt-item { background: #ffffff; }
+body.light .nt-item::before { background: #dfe4ea; }
+body.light .nt-item::after { background: #ffffff; }
+body.light .nt-fila b { color: #111; }
+body.light .nt-fila span, body.light .nt-txt p, body.light .nt-vacio { color: #6b7684; }
+body.light .nt-flecha { stroke: #8a96a3; }
+
 /* ---- Mis órdenes / Depósitos ---- */
 #ordenesView, #depositosView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
 #ordenesView button, #depositosView button { font-family: inherit; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -729,6 +790,124 @@ body.light .close-modal-btn, body.light .modal-cancel { border-color:#e3e8ee !im
 body.light .store-card-empty { border-color:#dfe5eb; color:#8a96a3; }
 body.light .header::before, body.light .header::after { opacity: .1; }
 
+/* ---- Panel del botón de la paleta ---- */
+#sideMenu { width: 246px; padding: 8px 7px 0; border-radius: 22px; background: #1b2029; border: 1px solid #2b3340; box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+#sideMenu > :not(.tm) { display: none !important; }
+.tm-seg { display: flex; gap: 2px; padding: 1px; border-radius: 16px; background: #262a31; }
+.tm-seg button { flex: 1; height: 40px; border: 0; border-radius: 15px; background: transparent; color: #cfd3da; font-family: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.tm-seg button.on { background: #3a3e45; color: #fff; }
+.tm-seg svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tm-row svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tm-row { display: flex; align-items: center; gap: 11px; width: 100%; height: 30px; margin-top: 0; padding: 0 9px 2px; border: 0; background: transparent; color: #eaecf0; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.tm-row .ch { margin-left: auto; }
+.tm-row .ch svg { width: 14px; height: 14px; }
+#menuButton svg.x { stroke-width: 2.2; }
+
+/* ---- Tema claro (todo blanco) ---- */
+body.light { background: #f4f6f9; }
+body.light .hd-credit { background: #eef3fb; border-color: #c9d6ec; box-shadow: none; color: #111; }
+body.light .hd-brand img { filter: brightness(.78) contrast(1.25) drop-shadow(0 0 .5px rgba(0,0,0,.6)); }
+body.light #sideMenu { background: #ffffff; border-color: #e3e8ee; box-shadow: 0 14px 34px rgba(0,0,0,.14); }
+body.light .tm-seg { background: #eceff3; }
+body.light .tm-seg button { color: #5b6573; }
+body.light .tm-seg button.on { background: #ffffff; color: #111; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+body.light .tm-row { color: #222; }
+/* Juegos */
+body.light #backFromGames { background: #ffffff; color: #222; border-color: #e3e8ee; }
+body.light .jg-count { background: #e8f0fc; color: #2f6bd8; }
+body.light .jg-vacio { color: #8a96a3; }
+/* Mis órdenes y Depósitos */
+body.light .ov-toggle { background: #eceff3; border-color: #e3e8ee; }
+body.light .ov-toggle button { color: #5b6573; }
+body.light .ov-toggle button.on { color: #fff; }
+body.light .ov-stats { background: #ffffff; border-color: #e3e8ee; box-shadow: none; }
+body.light .ov-stat b { color: #111; }
+body.light .ov-stat span { color: #6b7684; }
+body.light .ov-chip { background: #ffffff; border-color: #dde3ea; color: #333; }
+body.light .ov-chip.on { color: #fff; }
+body.light .ov-chip .n { background: #eef1f5; color: #333; }
+body.light .ov-dep-bar { background: #ffffff; border-color: #e3e8ee; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+body.light .ov-dep-back { background: #f1f3f6; border-color: #e3e8ee; color: #111; }
+body.light .ov-dep-bar h1 { color: #111; }
+/* Wallet */
+body.light .w-head h1 { color: #111; }
+body.light .w-head p { color: #6b7684; }
+body.light .w-stats { background: #ffffff; border-color: #e3e8ee; }
+body.light .w-stat + .w-stat::before { background: #e3e8ee; }
+body.light .w-stat b { color: #111; }
+body.light .w-stat b.verde { color: #10a37f; }
+body.light .w-stat span { color: #6b7684; }
+body.light .w-chart { background: #ffffff; border-color: #e3e8ee; }
+body.light .w-chart h3 { color: #6b7684; }
+body.light .w-mhead h2 { color: #111; }
+body.light .w-fecha { color: #6b7684; }
+body.light .w-grupo { background: #ffffff; border-color: #e3e8ee; }
+body.light .w-mov + .w-mov { border-top-color: #edf0f4; }
+body.light .w-ico { background: #f1f3f6; border-color: #e3e8ee; color: #333; }
+body.light .w-mtxt b, body.light .w-mmonto b { color: #111; }
+body.light .w-mmonto b.mas { color: #10a37f; }
+body.light .w-mtxt span, body.light .w-mmonto span { color: #6b7684; }
+body.light .w-vacio, body.light .w-nada { color: #8a96a3; }
+/* Depositar */
+body.light .dp-bar, body.light .en-bar, body.light .cj-bar { background: #ffffff; border-color: #e3e8ee; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+body.light .dp-back, body.light .en-back, body.light .cj-back { background: #f1f3f6; border-color: #e3e8ee; color: #111; }
+body.light .dp-bar h1, body.light .en-bar h1, body.light .cj-bar h1 { color: #111; }
+body.light .dp-monto { background: #ffffff; border-color: #e3e8ee; }
+body.light .dp-fila1, body.light .dp-fila1 b { color: #6b7684; }
+body.light .dp-mm { background: #e8ebf0; color: #111; }
+body.light #depositarView .dp-num input { -webkit-text-fill-color: #111; color: #111; }
+body.light .dp-num span { color: #6b7684; }
+body.light .dp-chip { background: #e8ebf0; color: #333; }
+body.light .dp-chip.on { background: linear-gradient(180deg,#2d7bff 0%,#0f55f0 100%); color: #fff; }
+body.light .dp-h2 { color: #111; }
+body.light .dp-met { background: #ffffff; border-color: #e3e8ee; color: #111; }
+body.light .dp-met.on { border-color: #1f5fe0; }
+body.light .dp-mt b { color: #111; }
+body.light .dp-mt span { color: #6b7684; }
+body.light .dp-mt span svg { stroke: #6b7684; }
+body.light .dp-radio { background: #f1f3f6; border-color: #cfd6df; }
+body.light .dp-met.on .dp-radio { background: #2a74ff; border-color: transparent; }
+body.light .dp-foot { background: #ffffff; border-top-color: #e3e8ee; }
+body.light .dp-rec span { color: #6b7684; }
+body.light .dp-rec b { color: #111; }
+/* Enviar */
+body.light .en-saldo { background: #2b5d8d; }
+body.light .en-saldo::after { background: #ffffff; }
+body.light .en-saldo small { color: #6b7684; }
+body.light .en-saldo b { color: #111; }
+body.light .en-h2 { color: #111; }
+body.light .en-campo { background: #ffffff; border-color: #d9dfe7; box-shadow: none; }
+body.light #enviarView .en-campo input { color: #111; }
+body.light .en-campo .u { color: #6b7684; }
+body.light .en-chip { background: #e8ebf0; color: #111; }
+body.light .en-chip span { color: #6b7684; }
+body.light .en-chip.on { background: linear-gradient(180deg,#2677ff 0%,#0d4fe0 100%); color: #fff; }
+body.light .en-chip.on span { color: #dce8ff; }
+body.light .en-otro, body.light .en-nota { color: #6b7684; }
+body.light .en-res { background: #ffffff; border-color: #e3e8ee; }
+body.light .en-res .f, body.light .en-res .f b { color: #111; }
+body.light .en-res .f.g, body.light .en-res .f.g b { color: #6b7684; }
+body.light .en-res .f.r { border-top-color: #edf0f4; }
+body.light .en-res .f.r b { color: #2f6bd8; }
+body.light .en-res .q { background: #f1f3f6; color: #6b7684; }
+body.light .en-res .q b { color: #111; }
+body.light .en-ok { background: rgba(255,255,255,.6); color: #111; }
+body.light .en-ok p { color: #6b7684; }
+body.light .en-ok .pista { stroke: #cfe9d7; }
+/* Canjear */
+body.light .cj-card { background: linear-gradient(160deg,#e9f0fb 0%,#f3f6fb 40%,#ffffff 100%); }
+body.light .cj-card h2 { color: #111; }
+body.light .cj-card p { color: #6b7684; }
+body.light .cj-aro { background: #ffffff; border-color: #c5cfdd; }
+body.light .cj-campo { background: #ffffff; border-color: #d3dae4; }
+body.light #canjearView .cj-campo input { color: #111; }
+body.light .cj-pegar { background: #e8ebf0; color: #111; }
+body.light .cj-pasos { background: #ffffff; border-color: #e3e8ee; }
+body.light .cj-paso { color: #111; }
+body.light .cj-paso + .cj-paso { border-top-color: #edf0f4; }
+body.light .cj-nota { color: #6b7684; }
+
+
 @media(max-width:600px) {
   .header { margin: 8px 8px 0; padding: 10px 12px; }
   .shop-tagline { font-size: 8.5px; letter-spacing: 1px; }
@@ -903,12 +1082,19 @@ body.light .header::before, body.light .header::after { opacity: .1; }
 <div id="app">
   <header class="header">
     <div class="hd-brand"><img src="logo-rihito.png" alt="RIHITO SHOP"></div>
-    <button type="button" class="hd-round" id="notifButton" aria-label="Notificaciones"><svg viewBox="0 0 24 24"><path d="M3.8 16.5C5.5 15 6.2 12.8 6.2 9.8a5.8 5.8 0 0 1 11.6 0c0 3 .7 5.2 2.4 6.7z"/><path d="M9.8 19.7a2.3 2.3 0 0 0 4.4 0"/></svg></button>
+    <button type="button" class="hd-round" id="notifButton" aria-label="Notificaciones"><i class="hd-punto"></i><svg viewBox="0 0 24 24"><path d="M3.8 16.5C5.5 15 6.2 12.8 6.2 9.8a5.8 5.8 0 0 1 11.6 0c0 3 .7 5.2 2.4 6.7z"/><path d="M9.8 19.7a2.3 2.3 0 0 0 4.4 0"/></svg></button>
     <button type="button" class="hd-credit" id="profileButton" aria-label="Crédito"><span class="hd-logo-slot"></span><span id="credit">0.00</span><span id="profileButtonEmoji" style="display:none">👤</span></button>
     <button type="button" class="hd-round" id="menuButton" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M12 3.4C7 3.4 3 7 3 11.8c0 4.8 4 8.8 8.6 8.8 1.2 0 2-.8 2-1.8 0-.6-.3-1-.5-1.4-.3-.5-.1-1.2.9-1.2h2.2c2.6 0 4.8-2 4.8-4.6C21 7 17 3.4 12 3.4z"/><circle cx="8.8" cy="8.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.4" cy="10.9" r="1.1" fill="currentColor" stroke="none"/><circle cx="7.2" cy="12.5" r="1.1" fill="currentColor" stroke="none"/></svg></button>
   </header>
 
   <div class="side-menu" id="sideMenu">
+    <div class="tm">
+      <div class="tm-seg">
+        <button type="button" id="temaClaro" data-t="claro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Claro</button>
+        <button type="button" id="temaOscuro" data-t="oscuro" class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>Oscuro</button>
+      </div>
+      <button type="button" class="tm-row" id="temaPersonalizar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Personalizar<span class="ch"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
+    </div>
     <div class="menu-title" data-i18n="configTitle">⚙️ Configuración</div>
 
     <button type="button" class="menu-option" id="langToggleBtn">
@@ -1324,6 +1510,18 @@ body.light .header::before, body.light .header::after { opacity: .1; }
     </div>
     <p class="cj-nota">Cada código se puede canjear una sola vez.</p>
   </div>
+</div>
+    </div>
+
+    <div id="notifView">
+<div class="nt">
+  <div class="nt-bar">
+    <button type="button" class="nt-back" id="ntBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h1>Notificaciones</h1>
+  </div>
+
+  <div class="nt-tabs" id="ntTabs"></div>
+  <div id="ntLista"></div>
 </div>
     </div>
 
@@ -1973,6 +2171,10 @@ function posicionarMenuArriba(menuEl, buttonEl, align) {
   }
 }
 
+var ICONO_PALETA = menuButton.innerHTML;
+var ICONO_X = '<svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function actualizarIconoPaleta() { menuButton.innerHTML = sideMenu.classList.contains("show") ? ICONO_X : ICONO_PALETA; }
+new MutationObserver(actualizarIconoPaleta).observe(sideMenu, { attributes: true, attributeFilter: ["class"] });
 menuButton.addEventListener("click", function(event) {
   event.stopPropagation();
   var abrir = !sideMenu.classList.contains("show");
@@ -1981,9 +2183,25 @@ menuButton.addEventListener("click", function(event) {
   ordersMenu.classList.remove("show");
   if (abrir) {
     sideMenu.classList.add("show");
-    posicionarMenu(sideMenu, menuButton, "left");
+    posicionarMenu(sideMenu, menuButton, "right");
+    sideMenu.style.top = (document.querySelector(".header").getBoundingClientRect().bottom + 2) + "px";
+    sideMenu.style.right = "11px";
+    sideMenu.style.left = "auto";
   }
 });
+sideMenu.addEventListener("click", function(event) { event.stopPropagation(); });
+// Tema: Claro / Oscuro
+function aplicarTema(t) {
+  var claro = (t === "claro");
+  darkModeToggle.checked = !claro;
+  document.body.classList.toggle("light", claro);
+  document.getElementById("temaClaro").classList.toggle("on", claro);
+  document.getElementById("temaOscuro").classList.toggle("on", !claro);
+  try { localStorage.setItem("rh_tema", claro ? "claro" : "oscuro"); } catch (e) {}
+}
+document.getElementById("temaClaro").addEventListener("click", function() { aplicarTema("claro"); });
+document.getElementById("temaOscuro").addEventListener("click", function() { aplicarTema("oscuro"); });
+document.getElementById("temaPersonalizar").addEventListener("click", function() { /* aquí irá Personalizar */ });
 
 function irAOrdenes() {
   marcarNavActivo(document.getElementById("navMenuBtn"));
@@ -2088,14 +2306,10 @@ document.getElementById("backFromOrdersAll").addEventListener("click", function(
 
 profileButton.addEventListener("click", function(event) {
   event.stopPropagation();
-  var abrir = !profileMenu.classList.contains("show");
   sideMenu.classList.remove("show");
   profileMenu.classList.remove("show");
   ordersMenu.classList.remove("show");
-  if (abrir) {
-    profileMenu.classList.add("show");
-    posicionarMenu(profileMenu, profileButton, "right");
-  }
+  /* el crédito por ahora no abre nada */
 });
 
 document.addEventListener("click", function() {
@@ -2203,6 +2417,7 @@ darkModeToggle.addEventListener("change", function() {
     document.body.classList.add("light");
   }
 });
+try { var temaGuardado = localStorage.getItem("rh_tema"); if (temaGuardado === "claro") aplicarTema("claro"); } catch (e) {}
 
 var profileView = document.getElementById("profileView");
 
@@ -2622,6 +2837,105 @@ window.irACanjear=function(){
 document.getElementById("wCanjear").addEventListener("click",function(){ irACanjear(); });
 document.getElementById("wDepositos").addEventListener("click",function(){ irADepositos(); });
 })();
+(function(){
+var TIPOS={
+  entregada:{color:"verde", ico:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>'},
+  pago:{color:"azul", ico:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="15.5" cy="13.5" r="1"/>'},
+  camino:{color:"celeste", ico:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>'},
+  deposito:{color:"azul", ico:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="15.5" cy="13.5" r="1"/>'},
+  revision:{color:"naranja", ico:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'},
+  canje:{color:"azul", ico:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5"/><path d="M12 8C10.5 8 8.2 7 8.2 5.5S10 3.8 12 8c2-4.2 3.8-3.5 3.8-2.5S13.5 8 12 8z"/>'},
+  envio:{color:"celeste", ico:'<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>'},
+  tiendaAbierta:{color:"verde", ico:'<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5M10 20v-4h4v4"/>'},
+  mantenimiento:{color:"naranja", ico:'<path d="M14.5 6.5a4 4 0 0 0 4.8 4.8L21 13l-8 8-3-3 8-8-1.5-1.5zM10 14 4.5 19.5"/>'},
+  soporte:{color:"celeste", ico:'<path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4A8 8 0 1 1 20 12z"/>'}
+};
+var TABS=[
+  {id:"todas", txt:"Todas", ico:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>', col:"#3d8bff"},
+  {id:"pedidos", txt:"Pedidos", ico:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>', col:"#3ddc84"},
+  {id:"wallet", txt:"Wallet", ico:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="15.5" cy="13.5" r="1"/>', col:"#4d8dff"},
+  {id:"tienda", txt:"Tienda", ico:'<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5M10 20v-4h4v4"/>', col:"#ffae2b"},
+  {id:"soporte", txt:"Soporte", ico:'<path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4A8 8 0 1 1 20 12z"/>', col:"#3aa0ff"}
+];
+var notifs=[], filtro="todas", hayNuevo=false;
+var CLAVE="rh_notifs";
+function cargar(){ try{ var d=JSON.parse(localStorage.getItem(CLAVE)||"{}"); notifs=d.n||[]; hayNuevo=!!d.nuevo; }catch(e){ notifs=[]; hayNuevo=false; } }
+function guardar(){ try{ localStorage.setItem(CLAVE,JSON.stringify({n:notifs,nuevo:hayNuevo})); }catch(e){} }
+var DIA=86400000;
+
+function hace(ms){
+  var s=Math.max(0,Math.floor((Date.now()-ms)/1000));
+  if(s<60) return "hace un momento";
+  var m=Math.floor(s/60); if(m<60) return "hace "+m+" min";
+  var h=Math.floor(m/60); if(h<24) return "hace "+h+" h";
+  var d=Math.floor(h/24); return "hace "+d+(d===1?" día":" días");
+}
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function cuentas(){
+  var c={todas:notifs.length,pedidos:0,wallet:0,tienda:0,soporte:0};
+  notifs.forEach(function(n){ if(c[n.categoria]!==undefined) c[n.categoria]++; });
+  return c;
+}
+function pintarTabs(){
+  var c=cuentas();
+  document.getElementById("ntTabs").innerHTML=TABS.map(function(t){
+    return '<button type="button" class="nt-tab'+(filtro===t.id?' on':'')+'" data-t="'+t.id+'"><svg viewBox="0 0 24 24" style="stroke:'+t.col+'">'+t.ico+'</svg>'+t.txt+'<span class="n">'+c[t.id]+'</span></button>';
+  }).join("");
+}
+function tarjeta(n){
+  var T=TIPOS[n.tipo]||TIPOS.camino;
+  return '<div class="nt-item"><div class="nt-ico '+T.color+'"><svg viewBox="0 0 24 24">'+T.ico+'</svg></div>'
+    +'<div class="nt-txt"><div class="nt-fila"><b>'+esc(n.titulo)+'</b><span>'+hace(n.fecha)+'</span></div><p>'+esc(n.texto)+'</p></div>'
+    +'<svg class="nt-flecha" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></div>';
+}
+function pintarLista(){
+  var cont=document.getElementById("ntLista");
+  var lista=notifs.filter(function(n){ return filtro==="todas"||n.categoria===filtro; }).sort(function(a,b){ return b.fecha-a.fecha; });
+  if(!lista.length){ cont.innerHTML='<div class="nt-vacio">No tienes notificaciones todavía.</div>'; return; }
+  var semana=lista.filter(function(n){ return Date.now()-n.fecha<=7*DIA; }), antes=lista.filter(function(n){ return Date.now()-n.fecha>7*DIA; });
+  var h="";
+  if(semana.length) h+='<div class="nt-sec">Esta semana</div>'+semana.map(tarjeta).join("");
+  if(antes.length) h+='<div class="nt-sec">Antes</div>'+antes.map(tarjeta).join("");
+  cont.innerHTML=h;
+}
+function pintar(){ pintarTabs(); pintarLista(); document.getElementById("notifButton").classList.toggle("nuevo",hayNuevo); }
+
+document.getElementById("ntTabs").addEventListener("click",function(e){
+  var b=e.target.closest(".nt-tab"); if(!b) return; filtro=b.dataset.t; pintar();
+});
+
+/* API: así se agregará un aviso cuando pase algo (compra, recarga, canje...) */
+function agregarAviso(a){ notifs.push({tipo:a.tipo,categoria:a.categoria,titulo:a.titulo,texto:a.texto,fecha:a.fecha||Date.now()}); hayNuevo=true; guardar(); pintar(); }
+
+
+cargar(); pintar();
+window.RihitoNotif={ agregar:agregarAviso, ejemplo:function(){ var t=Date.now(), d=function(n,h){ return t-n*DIA-(h||0)*3600000; };
+  notifs=[
+    {tipo:"entregada",categoria:"pedidos",titulo:"Recarga entregada",texto:"400 Diamantes ya está en la cuenta.",fecha:d(2)},
+    {tipo:"pago",categoria:"pedidos",titulo:"Pago confirmado",texto:"400 Diamantes: pagado con tu saldo Rhc. Procesando la recarga.",fecha:d(2,1)},
+    {tipo:"camino",categoria:"pedidos",titulo:"Tus Diamantes están en camino",texto:"400 Diamantes: ya los enviamos. En unos 15 minutos confirmamos que llegaron a tu cuenta.",fecha:d(2,2)},
+    {tipo:"deposito",categoria:"wallet",titulo:"Depósito acreditado",texto:"Se acreditaron 3.62 Rhc a tu wallet.",fecha:d(2,3)},
+    {tipo:"revision",categoria:"wallet",titulo:"Depósito en revisión",texto:"Recibimos tu comprobante de 3.62 Rhc. Lo estamos verificando.",fecha:d(2,4)},
+    {tipo:"canje",categoria:"wallet",titulo:"Gift Card canjeada",texto:"Crédito acreditado: se sumaron 5 Rhc a tu wallet.",fecha:d(3)},
+    {tipo:"envio",categoria:"wallet",titulo:"Envío realizado",texto:"Enviaste 10 Rhc. Tu contacto ya los recibió.",fecha:d(4)},
+    {tipo:"tiendaAbierta",categoria:"tienda",titulo:"La tienda ya está abierta",texto:"Terminamos el mantenimiento. Ya puedes recargar y depositar con normalidad.",fecha:d(9)},
+    {tipo:"mantenimiento",categoria:"tienda",titulo:"Tienda en mantenimiento",texto:"Estamos haciendo mejoras. No se pueden hacer compras ni depósitos por un rato; tu saldo y tus pedidos están a salvo.",fecha:d(9,1)},
+    {tipo:"soporte",categoria:"soporte",titulo:"Respuesta de soporte",texto:"Ya revisamos tu consulta. Te escribimos por WhatsApp.",fecha:d(10)}
+  ]; hayNuevo=true; guardar(); pintar(); } };
+var origenNotif="navHomeBtn";
+window.irANotificaciones=function(){
+  var act=document.querySelector("#bottomNav .nav-item.active"); origenNotif=act?act.id:"navHomeBtn";
+  sideMenu.classList.remove("show"); profileMenu.classList.remove("show"); ordersMenu.classList.remove("show");
+  ocultarTodasLasVistas(); filtro="todas"; hayNuevo=false; guardar(); pintar();
+  document.getElementById("notifView").style.display="block";
+  document.querySelector(".header").style.display="none";
+  bottomNav.style.display="none";
+  window.scrollTo(0,0);
+};
+document.getElementById("notifButton").addEventListener("click",function(e){ e.stopPropagation(); irANotificaciones(); });
+document.getElementById("ntBack").addEventListener("click",function(){ document.getElementById(origenNotif).click(); });
+})();
 document.getElementById("navProfileBtn").addEventListener("click", function() {
   marcarNavActivo(this);
   abrirPerfil();
@@ -2646,6 +2960,7 @@ function ocultarTodasLasVistas() {
   document.getElementById("depositarView").style.display = "none";
   document.getElementById("enviarView").style.display = "none";
   document.getElementById("canjearView").style.display = "none";
+  document.getElementById("notifView").style.display = "none";
   document.getElementById("ordenesView").style.display = "none";
   document.getElementById("depositosView").style.display = "none";
   document.querySelector(".header").style.display = "";
