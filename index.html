@@ -118,7 +118,7 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 .hd-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hd-round:active { transform: scale(.94); }
 .hd-credit { flex: none; height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px 0 8px; border-radius: 999px; cursor: pointer; background: linear-gradient(180deg,#1d3157 0%,#14223d 100%); border: 1px solid #3a67ab; box-shadow: 0 0 0 1px rgba(0,0,0,.3), inset 0 1px 0 rgba(120,170,255,.25); color: #fff; font-family: inherit; font-weight: 700; font-size: 16px; white-space: nowrap; -webkit-tap-highlight-color: transparent; outline: none; }
-.hd-credit .hd-logo-slot { width: 22px; height: 22px; flex: none; } /* aqui ira el logo del credito (en blanco por ahora) */
+.hd-credit .hd-logo-slot { width: 22px; height: 22px; flex: none; background: url("moneda-rhc.png") center/contain no-repeat; } /* aqui ira el logo del credito (en blanco por ahora) */
 
 .credit { display:flex; align-items:center; gap:2px; font-size: 12px; font-weight: 700; color: var(--text); padding: 1px 3px; border: 1px solid var(--line); border-radius: 6px; white-space: nowrap; }
 
@@ -258,11 +258,14 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
   -webkit-mask-image:linear-gradient(to bottom left, black, transparent 65%); mask-image:linear-gradient(to bottom left, black, transparent 65%); }
 .w-card > *{ position:relative; }
 .w-chip{ display:inline-flex; align-items:center; gap:8px; height:28px; padding:0 14px 0 6px; border-radius:999px; background:#2e394d; border:1px solid #2c4061; color:#b6bdc9; font-size:17px; font-weight:600; }
-.w-chip i{ width:20px; height:20px; display:block; }  /* aquí irá el logo (en blanco por ahora) */
+.w-chip i{ width:22px; height:22px; display:block; background:url("moneda-rhc.png") center/contain no-repeat; }  /* aquí irá el logo (en blanco por ahora) */
 .w-label{ margin-top:20px; font-size:18px; color:#acb4c1; font-weight:600; }
 .w-saldo{ display:flex; align-items:baseline; margin-top:2px; line-height:1; }
 .w-saldo .g{ font-size:58px; font-weight:700; color:#f8fbff; }
 .w-saldo .p{ font-size:32px; font-weight:700; color:#f8fbff; margin-left:1px; }
+.w-coin{ position:absolute !important; right:31px; top:64px; width:72px; height:69px; object-fit:contain; pointer-events:none; animation:wFlota 3.2s ease-in-out infinite; filter:drop-shadow(0 6px 10px rgba(30,90,230,.45)); }
+@keyframes wFlota{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+.w-saldo .u{ font-size:21px; font-weight:700; color:#4f8ff0; margin-left:9px; align-self:flex-end; padding-bottom:6px; }
 .w-slot{ display:flex; align-items:center; gap:9px; height:20px; margin-top:6px; font-size:15px; color:#a9b3c4; font-weight:600; white-space:nowrap; }
 .w-slot .pto{ width:6px; height:6px; border-radius:50%; background:radial-gradient(circle,#d6e8ff 0%,#5fa2ff 55%,#2f78f0 100%); flex:none; }   /* espacio libre (antes: "Paga tus recargas...") */
 
@@ -335,8 +338,9 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 
 /* Tarjeta del monto */
 .dp-monto{ margin-top:12px; padding:14px 15px 12px; border-radius:26px; background:linear-gradient(180deg,#1b2026 0%,#1d2027 100%); border:1px solid #262b33; position:relative; }
-.dp-fila1{ display:flex; justify-content:space-between; align-items:center; font-size:16px; color:#a3a9b3; font-weight:500; }
-.dp-fila1 b{ font-weight:500; color:#a8aeb9; }
+.dp-fila1{ display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:15px; color:#a3a9b3; font-weight:500; white-space:nowrap; }
+.dp-fila1 b{ display:flex; align-items:center; gap:6px; font-weight:500; color:#a8aeb9; }
+.dp-fila1 b img{ width:17px; height:17px; object-fit:contain; flex:none; }
 .dp-selector{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
 .dp-mm{ flex:none; width:43px; height:43px; border-radius:50%; border:0; background:#34373c; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:background .15s; }
 .dp-mm:active{ background:#41454b; }
@@ -783,7 +787,7 @@ body.light .header::before, body.light .header::after { opacity: .1; }
   <header class="header">
     <div class="hd-brand"><img src="logo-rihito.png" alt="RIHITO SHOP"></div>
     <button type="button" class="hd-round" id="notifButton" aria-label="Notificaciones"><svg viewBox="0 0 24 24"><path d="M3.8 16.5C5.5 15 6.2 12.8 6.2 9.8a5.8 5.8 0 0 1 11.6 0c0 3 .7 5.2 2.4 6.7z"/><path d="M9.8 19.7a2.3 2.3 0 0 0 4.4 0"/></svg></button>
-    <button type="button" class="hd-credit" id="profileButton" aria-label="Crédito"><span class="hd-logo-slot"></span><span id="credit">$0.00</span><span id="profileButtonEmoji" style="display:none">👤</span></button>
+    <button type="button" class="hd-credit" id="profileButton" aria-label="Crédito"><span class="hd-logo-slot"></span><span id="credit">0.00</span><span id="profileButtonEmoji" style="display:none">👤</span></button>
     <button type="button" class="hd-round" id="menuButton" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M12 3.4C7 3.4 3 7 3 11.8c0 4.8 4 8.8 8.6 8.8 1.2 0 2-.8 2-1.8 0-.6-.3-1-.5-1.4-.3-.5-.1-1.2.9-1.2h2.2c2.6 0 4.8-2 4.8-4.6C21 7 17 3.4 12 3.4z"/><circle cx="8.8" cy="8.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.4" cy="10.9" r="1.1" fill="currentColor" stroke="none"/><circle cx="7.2" cy="12.5" r="1.1" fill="currentColor" stroke="none"/></svg></button>
   </header>
 
@@ -817,7 +821,7 @@ body.light .header::before, body.light .header::after { opacity: .1; }
       </div>
     </div>
     <div class="pm-credit-row">
-      <div class="pm-credit-amount"><span class="coin-icon big"><img src="monedask.png" alt="SK"></span><span id="pmCredit">$0.00</span></div>
+      <div class="pm-credit-amount"><span class="coin-icon big"><img src="monedask.png" alt="SK"></span><span id="pmCredit">0.00</span></div>
     </div>
     <div class="pm-actions-row">
       <button type="button" class="pm-recharge-btn" id="rechargeBtn" data-i18n="recharge">RECARGAR</button>
@@ -1048,9 +1052,10 @@ body.light .header::before, body.light .header::after { opacity: .1; }
 
   <section class="w-card">
     <div class="w-plat"></div>
+    <img class="w-coin" src="moneda-rhc.png" alt="">
     <div class="w-chip"><i></i>Crédito</div>
     <div class="w-label">Saldo disponible</div>
-    <div class="w-saldo"><span class="g" id="saldoG">0</span><span class="p" id="saldoP">.00</span></div>
+    <div class="w-saldo"><span class="g" id="saldoG">0</span><span class="p" id="saldoP">.00</span><span class="u">Rhc</span></div>
     <div class="w-slot"><i class="pto"></i>Paga tus recargas al instante</div>
     <div class="w-actions" id="acciones">
       <button type="button" class="w-act on" id="wAnadir"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>
@@ -1061,8 +1066,8 @@ body.light .header::before, body.light .header::after { opacity: .1; }
   </section>
 
   <section class="w-stats">
-    <div class="w-stat"><b class="verde" id="stEntro">+$0.00</b><span id="stEntroL">Entró en diciembre</span></div>
-    <div class="w-stat"><b id="stGasto">-$0.00</b><span>Gastado</span></div>
+    <div class="w-stat"><b class="verde" id="stEntro">+0.00</b><span id="stEntroL">Entró en diciembre</span></div>
+    <div class="w-stat"><b id="stGasto">-0.00</b><span>Gastado</span></div>
     <div class="w-stat"><b id="stMov">0</b><span>Movimientos</span></div>
   </section>
 
@@ -1088,13 +1093,13 @@ body.light .header::before, body.light .header::after { opacity: .1; }
 
   <div class="dp-body">
     <section class="dp-monto">
-      <div class="dp-fila1"><span>¿Cuánto quieres cargar?</span><b>Tienes $<span id="dpSaldo">0</span></b></div>
+      <div class="dp-fila1"><span>¿Cuánto quieres cargar?</span><b><img src="moneda-rhc.png" alt=""><span>Tienes <span id="dpSaldo">0</span> Rhc</span></b></div>
       <div class="dp-selector">
         <button type="button" class="dp-mm" id="dpMenos" aria-label="Menos"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-        <div class="dp-num"><input id="dpInput" type="text" inputmode="decimal" autocomplete="off" value="10"><span>$</span></div>
+        <div class="dp-num"><input id="dpInput" type="text" inputmode="decimal" autocomplete="off" value="10"><span>Rhc</span></div>
         <button type="button" class="dp-mm" id="dpMas" aria-label="Más"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
-            <div class="dp-min" id="dpMin">Mínimo 1$</div>
+            <div class="dp-min" id="dpMin">Mínimo 1 Rhc</div>
       <div class="dp-chips" id="dpChips">
         <button type="button" class="dp-chip" data-v="1">1</button>
         <button type="button" class="dp-chip" data-v="5">5</button>
@@ -1125,7 +1130,7 @@ body.light .header::before, body.light .header::after { opacity: .1; }
     </div>
   </div>
 <div class="dp-foot">
-  <div class="dp-rec"><span>Recibes</span><b><span id="dpRecibes">10</span><i>$</i></b></div>
+  <div class="dp-rec"><span>Recibes</span><b><span id="dpRecibes">10</span><i>Rhc</i></b></div>
   <button type="button" class="dp-pay" id="dpPagar">Pagar 10.00 USDT</button>
 </div>
 </div>
@@ -1524,7 +1529,7 @@ function activarCuentaEnApp(user) {
   document.getElementById("loginPage").style.display = "none";
   document.getElementById("app").style.display = "flex";
   window.fb.watchCredit(user.uid, function(credit) {
-    var texto = "$" + Number(credit).toFixed(2);
+    var texto = Number(credit).toFixed(2);
     document.getElementById("credit").innerText = texto;
     document.getElementById("pmCredit").innerText = texto;
   });
@@ -2148,7 +2153,7 @@ function irAWallet() {
 document.getElementById("navWalletBtn").addEventListener("click", irAWallet);
 (function(){
 var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-var dinero=function(n){ return "$"+n.toFixed(2); };
+var dinero=function(n){ return n.toFixed(2); };
 
 // ----- Datos: aquí llegarán tus compras y depósitos reales -----
 // { tipo:"compra"|"deposito", nombre:"400 Robux", fecha:Date, monto:4.05 }
@@ -2703,8 +2708,8 @@ function cerrarSesionCompleto() {
   bottomNav.style.display = "flex";
   resetShopForm();
 
-  document.getElementById("credit").innerText = "$0.00";
-  document.getElementById("pmCredit").innerText = "$0.00";
+  document.getElementById("credit").innerText = "0.00";
+  document.getElementById("pmCredit").innerText = "0.00";
   transacciones = [];
   aplicarAvatarUI(null);
   document.getElementById("avatarFileInput").value = "";
