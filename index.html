@@ -1061,7 +1061,7 @@ body.light .cj-nota { color: #6b7684; }
 <div class="modal-overlay" id="forgotModalOverlay">
   <div class="modal-box">
     <h3 data-i18n="forgotTitle">Recuperar contraseña</h3>
-    <p class="modal-sub" data-i18n="forgotSubText">Ingresa tu correo y te enviaremos un enlace</p>
+    <p class="modal-sub" data-i18n="forgotSubText">Escribe tu correo y te ayudamos por WhatsApp</p>
     <div class="input-group">
       <input type="email" id="forgotEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Correo electrónico">
     </div>
@@ -1074,7 +1074,7 @@ body.light .cj-nota { color: #6b7684; }
     <div id="forgotMessage" style="min-height:18px; font-size:12.5px; color:#ff8080; margin-bottom:10px;"></div>
     <div class="modal-buttons">
       <button type="button" class="modal-cancel" id="forgotCancel" data-i18n="cancelText">Cancelar</button>
-      <button type="button" class="modal-confirm" id="forgotConfirm" data-i18n="forgotButtonText">Enviar</button>
+      <button type="button" class="modal-confirm" id="forgotConfirm" data-i18n="forgotButtonText">Abrir WhatsApp</button>
     </div>
   </div>
 </div>
@@ -1698,6 +1698,24 @@ body.light .cj-nota { color: #6b7684; }
   }
 
   window.fb = {
+    // Registro directo (sin codigo) - temporal hasta tener dominio
+    signUp: async function(email, password, password2) {
+      var data = await llamarApi("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: password, confirmPassword: password2 })
+      });
+      currentToken = data.token;
+      currentEmail = data.email;
+      return { email: data.email, balance: data.balance };
+    },
+    changePassword: async function(actual, nueva) {
+      return await llamarApi("/api/me/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + currentToken },
+        body: JSON.stringify({ currentPassword: actual, newPassword: nueva })
+      });
+    },
     // Paso 1 del registro: pide el codigo de 6 digitos al correo
     requestSignupCode: async function(email, password, password2) {
       return await llamarApi("/api/signup/request-code", {
@@ -1812,7 +1830,7 @@ var textos = {
     passwordLengthErrorMsg: "⚠️ La contraseña debe tener al menos 8 caracteres.",
     registerTitle: "Crear cuenta", registerSubText: "Regístrate para guardar tu crédito", registerButtonText: "Crear cuenta",
     confirmPasswordPlaceholder: "Confirmar contraseña",
-    forgotTitle: "Recuperar contraseña", forgotSubText: "Ingresa tu correo y te enviaremos un enlace", forgotButtonText: "Enviar",
+    forgotTitle: "Recuperar contraseña", forgotSubText: "Escribe tu correo y te ayudamos por WhatsApp", forgotButtonText: "Abrir WhatsApp",
     noAccountFoundMsg: "Correo o contraseña incorrectos.",
     verificationSentMsg: "Te enviamos un correo de verificación. Ábrelo y da clic en el botón para activar tu cuenta.",
     emailNotVerifiedMsg: "Tu correo aún no está verificado. Revisa tu bandeja de entrada.",
@@ -1845,7 +1863,7 @@ var textos = {
     passwordLengthErrorMsg: "⚠️ Password must be at least 8 characters long.",
     registerTitle: "Create account", registerSubText: "Sign up to save your credit", registerButtonText: "Create account",
     confirmPasswordPlaceholder: "Confirm password",
-    forgotTitle: "Reset password", forgotSubText: "Enter your email and we'll send you a link", forgotButtonText: "Send",
+    forgotTitle: "Reset password", forgotSubText: "Enter your email and we'll help you on WhatsApp", forgotButtonText: "Open WhatsApp",
     noAccountFoundMsg: "Incorrect email or password.",
     verificationSentMsg: "We sent you a verification email. Open it and click the button to activate your account.",
     emailNotVerifiedMsg: "Your email hasn't been verified yet. Check your inbox.",
@@ -2013,50 +2031,38 @@ document.getElementById("registerConfirm").addEventListener("click", function() 
   var email = document.getElementById("registerEmail").value.trim();
   var password = document.getElementById("registerPassword").value.trim();
   var password2 = document.getElementById("registerPassword2").value.trim();
-  var code = document.getElementById("registerCode").value.trim();
   var message = document.getElementById("registerMessage");
+  var boton = document.getElementById("registerConfirm");
   message.innerHTML = "";
-
-  if (registerStep === "form") {
-    if (email === "" || password === "" || password2 === "") {
-      message.innerText = "⚠️ Completa todos los campos.";
-      return;
-    }
-    if (password !== password2) {
-      message.innerText = "⚠️ Las contraseñas no coinciden.";
-      return;
-    }
-    if (password.length < 6) {
-      message.innerText = "⚠️ La contraseña debe tener al menos 6 caracteres.";
-      return;
-    }
-    window.fb.requestSignupCode(email, password, password2).then(function() {
-      message.style.color = "#7fdc8f";
-      message.innerText = "✅ Te enviamos un código de 6 dígitos a tu correo.";
-      document.getElementById("registerCodeGroup").style.display = "";
-      document.getElementById("registerEmail").disabled = true;
-      document.getElementById("registerPassword").disabled = true;
-      document.getElementById("registerPassword2").disabled = true;
-      document.getElementById("registerConfirm").innerText = "Verificar código";
-      registerStep = "code";
-    }).catch(function(err) {
-      message.style.color = "#ff8080";
-      message.innerText = window.fb.traducirError(err.code);
-    });
-  } else {
-    if (code === "") {
-      message.innerText = "⚠️ Escribe el código que te llegó al correo.";
-      return;
-    }
-    window.fb.verifySignupCode(email, code).then(function(user) {
-      registerModalOverlay.classList.remove("show");
-      resetearModalRegistro();
-      activarCuentaEnApp(user);
-    }).catch(function(err) {
-      message.style.color = "#ff8080";
-      message.innerText = window.fb.traducirError(err.code);
-    });
+  message.style.color = "#ff8080";
+  if (email === "" || password === "" || password2 === "") {
+    message.innerText = "⚠️ Completa todos los campos.";
+    return;
   }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.innerText = "⚠️ Escribe un correo válido.";
+    return;
+  }
+  if (password !== password2) {
+    message.innerText = "⚠️ Las contraseñas no coinciden.";
+    return;
+  }
+  if (password.length < 6) {
+    message.innerText = "⚠️ La contraseña debe tener al menos 6 caracteres.";
+    return;
+  }
+  if (boton.disabled) return;
+  boton.disabled = true;
+  window.fb.signUp(email, password, password2).then(function(user) {
+    boton.disabled = false;
+    registerModalOverlay.classList.remove("show");
+    resetearModalRegistro();
+    activarCuentaEnApp(user);
+  }).catch(function(err) {
+    boton.disabled = false;
+    message.style.color = "#ff8080";
+    message.innerText = (err && err.esErrorDeRed) ? "⚠️ " + err.message : window.fb.traducirError(err.code);
+  });
 });
 
 var forgotModalOverlay = document.getElementById("forgotModalOverlay");
@@ -2083,51 +2089,16 @@ document.getElementById("forgotCancel").addEventListener("click", function() {
 });
 document.getElementById("forgotConfirm").addEventListener("click", function() {
   var email = document.getElementById("forgotEmail").value.trim();
-  var code = document.getElementById("forgotCode").value.trim();
-  var newPassword = document.getElementById("forgotNewPassword").value.trim();
   var message = document.getElementById("forgotMessage");
-
-  if (forgotStep === "email") {
-    if (email === "") {
-      message.style.color = "#ff8080";
-      message.innerText = "⚠️ Escribe tu correo.";
-      return;
-    }
-    window.fb.requestResetCode(email).then(function() {
-      message.style.color = "#7fdc8f";
-      message.innerText = "✅ Si el correo existe, te enviamos un código de 6 dígitos.";
-      document.getElementById("forgotCodeGroup").style.display = "";
-      document.getElementById("forgotNewPasswordGroup").style.display = "";
-      document.getElementById("forgotEmail").disabled = true;
-      document.getElementById("forgotConfirm").innerText = "Cambiar contraseña";
-      forgotStep = "code";
-    }).catch(function(err) {
-      message.style.color = "#ff8080";
-      message.innerText = window.fb.traducirError(err.code);
-    });
-  } else {
-    if (code === "" || newPassword === "") {
-      message.style.color = "#ff8080";
-      message.innerText = "⚠️ Completa el código y la nueva contraseña.";
-      return;
-    }
-    if (newPassword.length < 6) {
-      message.style.color = "#ff8080";
-      message.innerText = "⚠️ La contraseña debe tener al menos 6 caracteres.";
-      return;
-    }
-    window.fb.confirmResetPassword(email, code, newPassword).then(function() {
-      message.style.color = "#7fdc8f";
-      message.innerText = "✅ Contraseña actualizada. Ya puedes iniciar sesión.";
-      setTimeout(function() {
-        forgotModalOverlay.classList.remove("show");
-        resetearModalForgot();
-      }, 1800);
-    }).catch(function(err) {
-      message.style.color = "#ff8080";
-      message.innerText = window.fb.traducirError(err.code);
-    });
+  if (email === "") {
+    message.style.color = "#ff8080";
+    message.innerText = "⚠️ Escribe tu correo.";
+    return;
   }
+  var texto = "Hola, olvidé mi contraseña y quiero recuperarla. Mi correo es: " + email;
+  window.open("https://wa.me/5351557831?text=" + encodeURIComponent(texto), "_blank");
+  message.style.color = "#7fdc8f";
+  message.innerText = "✅ Te enviaremos una contraseña nueva por WhatsApp.";
 });
 
 var menuButton = document.getElementById("menuButton");
