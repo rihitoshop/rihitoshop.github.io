@@ -149,6 +149,35 @@ function requireAdmin(req, res, next) {
 }
 
 // ============================================================
+// REGISTRO DIRECTO (sin codigo por correo) - temporal hasta tener dominio
+// ============================================================
+app.post('/api/signup', async (req, res) => {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const { password, confirmPassword } = req.body;
+    if (!email || !password || !confirmPassword) return res.status(400).json({ error: 'Faltan datos' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Escribe un correo válido' });
+    if (password !== confirmPassword) return res.status(400).json({ error: 'Las contraseñas no coinciden' });
+    if (password.length < 6) return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' });
+
+    const existe = await pool.query('SELECT id FROM users WHERE LOWER(email) = $1', [email]);
+    if (existe.rows.length > 0) return res.status(400).json({ error: 'Ese correo ya tiene una cuenta creada' });
+
+    const hash = await bcrypt.hash(password, 10);
+    const ins = await pool.query(
+      `INSERT INTO users (email, password_hash, verified, balance) VALUES ($1, $2, TRUE, 0) RETURNING *`,
+      [email, hash]
+    );
+    const usuario = ins.rows[0];
+    const token = firmarToken(usuario);
+    res.json({ ok: true, token, balance: usuario.balance, email: usuario.email });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error del servidor' });
+  }
+});
+
+// ============================================================
 // REGISTRO - Paso 1: pedir codigo
 // ============================================================
 app.post('/api/signup/request-code', async (req, res) => {
@@ -246,7 +275,7 @@ app.post('/api/login', async (req, res) => {
     const { email, password } = req.body;
     if (!email || !password) return res.status(400).json({ error: 'Faltan datos' });
 
-    const result = await pool.query('SELECT * FROM users WHERE email = $1 AND verified = TRUE', [email]);
+    const result = await pool.query('SELECT * FROM users WHERE LOWER(email) = LOWER($1) AND verified = TRUE', [String(email).trim()]);
     if (result.rows.length === 0) {
       return res.status(400).json({ error: 'Correo o contraseña incorrectos' });
     }
@@ -441,13 +470,52 @@ app.post('/api/admin/login', (req, res) => {
 });
 
 // ============================================================
+// CAMBIAR CONTRASEÑA (usuario logueado)
+// ============================================================
+app.post('/api/me/password', requireAuth, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Faltan datos' });
+    if (newPassword.length < 6) return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' });
+    const r = await pool.query('SELECT password_hash FROM users WHERE id = $1', [req.usuario.id]);
+    if (r.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
+    const ok = await bcrypt.compare(currentPassword, r.rows[0].password_hash);
+    if (!ok) return res.status(400).json({ error: 'La contraseña actual no es correcta' });
+    const hash = await bcrypt.hash(newPassword, 10);
+    await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, req.usuario.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error del servidor' });
+  }
+});
+
+// ============================================================
+// ADMIN - generar contraseña nueva para un usuario
+// ============================================================
+app.post('/api/admin/reset-password', requireAdmin, async (req, res) => {
+  try {
+    const email = String(req.body.email || '').trim();
+    if (!email) return res.status(400).json({ error: 'Falta el correo' });
+    const nueva = 'Rh-' + require('crypto').randomInt(100000, 999999);
+    const hash = await bcrypt.hash(nueva, 10);
+    const r = await pool.query('UPDATE users SET password_hash = $1 WHERE LOWER(email) = LOWER($2) RETURNING email', [hash, email]);
+    if (r.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json({ ok: true, email: r.rows[0].email, password: nueva });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error del servidor' });
+  }
+});
+
+// ============================================================
 // ADMIN - buscar usuario por correo
 // ============================================================
 app.get('/api/admin/user', requireAdmin, async (req, res) => {
   try {
     const { email } = req.query;
     if (!email) return res.status(400).json({ error: 'Falta el correo' });
-    const result = await pool.query('SELECT id, email, balance, verified, created_at FROM users WHERE email = $1', [email]);
+    const result = await pool.query('SELECT id, email, balance, verified, created_at FROM users WHERE LOWER(email) = LOWER($1)', [email]);
     if (result.rows.length === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
     res.json(result.rows[0]);
   } catch (err) {
@@ -466,7 +534,7 @@ app.post('/api/admin/add-balance', requireAdmin, async (req, res) => {
     if (!email || !monto || monto <= 0) return res.status(400).json({ error: 'Datos inválidos' });
 
     const result = await pool.query(
-      'UPDATE users SET balance = balance + $1 WHERE email = $2 RETURNING email, balance',
+      'UPDATE users SET balance = balance + $1 WHERE LOWER(email) = LOWER($2) RETURNING email, balance',
       [monto, email]
     );
 
