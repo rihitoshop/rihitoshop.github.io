@@ -384,6 +384,82 @@ input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,150,255,.1
 .dp-pay{ white-space:nowrap; width:170px; height:48px; border-radius:16px; border:0; color:#fff; font-size:18px; font-weight:700; cursor:pointer; background:linear-gradient(180deg,#2677ff 0%,#0b5bfd 100%); box-shadow:0 0 18px rgba(30,100,255,.55), inset 0 0 0 1px rgba(120,170,255,.35); }
 .dp-pay:active{ transform:scale(.98); }
 
+#enviarView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+#enviarView button, #enviarView input { font-family: inherit; outline: none; }
+#enviarView .en-campo input { height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; line-height: normal; flex: 1; width: auto; min-width: 0; color: #fff; font-size: 20px; }
+#depositarView .dp-num input { height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; line-height: 1; text-align: center; color: #fff; }
+#enviarView *, #enviarView *::before, #enviarView *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* ---- Enviar ---- */
+.en{ margin:-25px -11px 0; padding-bottom:30px; }
+.en-bar{ display:flex; align-items:center; gap:14px; height:59px; padding:0 12px 0 11px; border-radius:24px; background:linear-gradient(180deg,#1e252f 0%,#181d23 100%); border:1px solid #2a323d; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.en-back{ flex:none; width:36px; height:36px; border-radius:50%; border:1px solid #2c3440; background:#161a20; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.en-back svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.en-bar h1{ margin:0; font-size:26px; font-weight:700; letter-spacing:-.3px; color:#f1f2f6; }
+.en-body{ padding:0 8px; }
+
+/* Saldo */
+.en-saldo{ position:relative; margin-top:16px; height:69px; display:flex; align-items:center; gap:14px; padding:0 16px; background:#16191f;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+.en-saldo::before{ content:""; position:absolute; inset:0; background:#2b5d8d; clip-path:inherit; z-index:0; }
+.en-saldo::after{ content:""; position:absolute; inset:1.5px; background:#15181e; clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px)); z-index:0; }
+.en-saldo > *{ position:relative; z-index:1; }
+.en-saldo img{ width:32px; height:31px; object-fit:contain; }
+.en-saldo small{ display:block; font-size:16px; color:#a3a9b3; font-weight:500; line-height:1.1; }
+.en-saldo b{ display:block; font-size:30px; font-weight:700; line-height:1.05; color:#f4f6fa; }
+
+.en-h2{ display:flex; align-items:center; gap:9px; margin:22px 0 10px 1px; font-size:22px; font-weight:600; white-space:nowrap; color:#f0f1f5; }
+.en-h2::before{ content:""; width:3px; height:18px; border-radius:3px; background:linear-gradient(90deg,#2a74ff,#9cc4ff,#2a74ff); }
+
+.en-campo{ position:relative; display:flex; align-items:center; gap:12px; height:50px; padding:0 15px; border-radius:18px; background:#1b1e24; border:1px solid #23272e; box-shadow:0 0 14px rgba(40,100,220,.10); }
+.en-campo svg{ flex:none; width:20px; height:20px; fill:none; stroke:#3b8bff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.en-campo input{ flex:1; min-width:0; border:0; background:transparent; color:#fff; font-size:20px; font-weight:500; padding:0; }
+.en-campo input::placeholder{ color:#6e737c; }
+.en-campo .u{ flex:none; font-size:16px; font-weight:700; color:#9ba1ac; }
+
+.en-chips{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.en-chip{ border:0; height:58px; padding:0; color:#fff; cursor:pointer; background:#15181d;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+.en-chip b{ font-size:25px; font-weight:700; line-height:1; }
+.en-chip span{ font-size:13px; letter-spacing:2px; color:#a3a9b3; font-weight:600; }
+.en-chip.on{ background:linear-gradient(180deg,#2677ff 0%,#0d4fe0 100%); }
+.en-chip.on span{ color:#dce8ff; }
+.en-otro{ margin:10px 0 8px; font-size:15px; color:#a3a9b3; font-weight:500; }
+
+.en-error{ display:none; margin:9px 2px 0; font-size:16px; color:#ff5c6c; font-weight:500; }
+.en-res{ display:none; margin-top:14px; border-radius:20px; background:#1a1d23; border:1px solid #22262d; overflow:hidden; }
+.en-res .f{ display:flex; align-items:center; justify-content:space-between; padding:0 16px; height:52px; font-size:18px; color:#e8eaef; font-weight:500; }
+.en-res .f b{ font-size:19px; font-weight:700; color:#f4f6fa; }
+.en-res .f.g{ color:#a3a9b3; } .en-res .f.g b{ color:#a3a9b3; font-weight:500; }
+.en-res .f.r{ height:60px; border-top:1px solid #262a31; } .en-res .f.r b{ font-size:25px; color:#6ea8ff; }
+.en-res .q{ padding:0 16px; height:40px; display:block; line-height:40px; background:#13151a; font-size:16px; color:#a3a9b3; font-weight:500; }
+.en-res .q b{ color:#fff; margin:0 0 0 4px; }
+.en-ok{ position:fixed; inset:0; z-index:50; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(10,12,16,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); overflow:hidden; }
+.en-ok.on{ display:flex; animation:okIn .15s ease-out both; }
+@keyframes okIn{ from{ opacity:0; } to{ opacity:1; } }
+.en-ok svg{ width:130px; height:130px; overflow:visible; }
+.en-ok .pista{ fill:none; stroke:#173a26; stroke-width:6; }
+.en-ok .aro{ fill:none; stroke:#34c759; stroke-width:6; stroke-linecap:round; stroke-dasharray:327; stroke-dashoffset:327; transform:rotate(-90deg); transform-origin:50% 50%; }
+.en-ok .relleno{ fill:#34c759; transform:scale(0); transform-origin:50% 50%; }
+.en-ok .tilde{ fill:none; stroke:#fff; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:60; stroke-dashoffset:60; }
+.en-ok.on .aro{ animation:okAro .45s ease-in-out 0s forwards; }
+.en-ok.on .relleno{ animation:okRell .2s ease-out .45s forwards; }
+.en-ok.on .tilde{ animation:okTilde .18s ease-out .62s forwards; }
+@keyframes okAro{ to{ stroke-dashoffset:0; } }
+@keyframes okRell{ to{ transform:scale(1); } }
+@keyframes okTilde{ to{ stroke-dashoffset:0; } }
+.en-ok h2{ margin:22px 0 4px; font-size:38px; font-weight:700; opacity:0; }
+.en-ok p{ margin:0; font-size:18px; color:#a3a9b3; font-weight:500; opacity:0; }
+.en-ok.on h2{ animation:okTxt .25s ease-out .62s forwards; }
+.en-ok.on p{ animation:okTxt .25s ease-out .72s forwards; }
+@keyframes okTxt{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+.en-conf{ position:absolute; left:50%; top:50%; width:9px; height:14px; border-radius:2px; pointer-events:none; }
+.en-send{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; height:47px; margin-top:22px; border:0; color:#fff; font-size:21px; font-weight:600; cursor:pointer;
+  background:linear-gradient(180deg,#2677ff 0%,#0b4fe0 100%);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+.en-send svg{ width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.en-send:disabled{ opacity:.5; cursor:default; }
+.en-nota{ margin:14px 6px 0; text-align:center; font-size:15px; line-height:1.25; color:#a3a9b3; font-weight:500; }
+
 /* ---- Mis órdenes / Depósitos ---- */
 #ordenesView, #depositosView { display: none; font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
 #ordenesView button, #depositosView button { font-family: inherit; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -1059,7 +1135,7 @@ body.light .header::before, body.light .header::after { opacity: .1; }
     <div class="w-slot"><i class="pto"></i>Paga tus recargas al instante</div>
     <div class="w-actions" id="acciones">
       <button type="button" class="w-act on" id="wAnadir"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>
-      <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span>Enviar</button>
+      <button type="button" class="w-act" id="wEnviar"><span class="c"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span>Enviar</button>
       <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5"/><path d="M12 8C10.5 8 8.2 7 8.2 5.5S10 3.8 12 8c2-4.2 3.8-3.5 3.8-2.5S13.5 8 12 8z"/></svg></span>Canjear</button>
       <button type="button" class="w-act"><span class="c"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg></span>Depósitos</button>
     </div>
@@ -1133,6 +1209,54 @@ body.light .header::before, body.light .header::after { opacity: .1; }
   <div class="dp-rec"><span>Recibes</span><b><span id="dpRecibes">10</span><i>Rhc</i></b></div>
   <button type="button" class="dp-pay" id="dpPagar">Pagar 10.00 USDT</button>
 </div>
+</div>
+    </div>
+
+    <div id="enviarView">
+<div class="en">
+  <div class="en-bar">
+    <button type="button" class="en-back" id="enBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h1>Enviar</h1>
+  </div>
+
+  <div class="en-body">
+    <div class="en-saldo">
+      <img src="moneda-rhc.png" alt="">
+      <div><small>Saldo disponible</small><b><span id="enSaldo">0</span> Rhc</b></div>
+    </div>
+
+    <h2 class="en-h2">Correo</h2>
+    <label class="en-campo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><input id="enDest" type="text" placeholder="amigo@correo.com" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+
+    <h2 class="en-h2">Monto</h2>
+    <div class="en-chips" id="enChips">
+      <button type="button" class="en-chip" data-v="5"><b>5</b><span>RHC</span></button>
+      <button type="button" class="en-chip" data-v="10"><b>10</b><span>RHC</span></button>
+      <button type="button" class="en-chip" data-v="25"><b>25</b><span>RHC</span></button>
+      <button type="button" class="en-chip" data-v="50"><b>50</b><span>RHC</span></button>
+    </div>
+    <div class="en-otro">O escribe otro monto</div>
+    <label class="en-campo"><input id="enMonto" type="text" inputmode="decimal" placeholder="Ej.: 15" autocomplete="off"><span class="u">Rhc</span></label>
+    <div class="en-error" id="enError">No tienes ese saldo disponible.</div>
+    <div class="en-res" id="enRes">
+      <div class="f">Sale de tu saldo<b id="rSale">0 Rhc</b></div>
+      <div class="f g">Comisión de envío (10%)<b id="rCom">-0 Rhc</b></div>
+      <div class="f r">Recibe tu contacto<b id="rRec">0 Rhc</b></div>
+      <div class="q">Tu saldo quedará en <b id="rQueda">0 Rhc</b>.</div>
+    </div>
+
+    <h2 class="en-h2">Mensaje (opcional)</h2>
+    <label class="en-campo"><input id="enMsg" type="text" placeholder="Feliz cumple 🎉" maxlength="120" autocomplete="off"></label>
+
+    <button type="button" class="en-send" id="enEnviar" disabled><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span id="enBtnTxt">Enviar</span></button>
+    <p class="en-nota">El envío es inmediato y no se puede deshacer. Comprueba bien el destinatario.</p>
+  </div>
+</div>
+
+<div class="en-ok" id="enOk">
+  <svg viewBox="0 0 130 130"><circle class="pista" cx="65" cy="65" r="52"/><circle class="relleno" cx="65" cy="65" r="56"/><circle class="aro" cx="65" cy="65" r="52"/><path class="tilde" d="M42 67l16 16 30-34"/></svg>
+  <h2>¡Listo!</h2>
+  <p id="enOkTxt">Envío completado</p>
 </div>
     </div>
 
@@ -2318,6 +2442,75 @@ document.getElementById("ovBtnDepositar").addEventListener("click",function(){ i
 document.getElementById("dpBack").addEventListener("click",function(){ if(origen==="depositos") irADepositos(); else irAWallet(); });
 ancho(); pintar();
 })();
+(function(){
+var SALDO=0;
+var monto=0;
+var dest=document.getElementById("enDest"), inp=document.getElementById("enMonto"), btn=document.getElementById("enEnviar");
+function fmt(v){ return (Math.round(v*100)/100).toString(); }
+function r2(v){ return Math.round(v*100)/100; }
+function validar(){
+  var falta=monto>SALDO, com=r2(monto*0.10), rec=r2(monto-com);
+  document.getElementById("enError").style.display=(monto>0&&falta)?"block":"none";
+  document.getElementById("enRes").style.display=monto>0?"block":"none";
+  document.getElementById("rSale").textContent=fmt(monto)+" Rhc";
+  document.getElementById("rCom").textContent="-"+fmt(com)+" Rhc";
+  document.getElementById("rRec").textContent=fmt(rec)+" Rhc";
+  document.getElementById("rQueda").textContent=fmt(Math.max(0,r2(SALDO-monto)))+" Rhc";
+  document.getElementById("enBtnTxt").textContent=monto>0?"Enviar "+fmt(monto)+" Rhc":"Enviar";
+  btn.disabled=!(dest.value.trim().length>2 && monto>0 && !falta);
+}
+function ancho0(){}
+function marcar(){ document.querySelectorAll(".en-chip").forEach(function(c){ c.classList.toggle("on", Number(c.dataset.v)===monto && Number(inp.value)===monto); }); }
+document.querySelectorAll(".en-chip").forEach(function(c){
+  c.addEventListener("click",function(){ monto=Number(c.dataset.v); inp.value=String(monto); ancho0(); marcar(); validar(); });
+});
+inp.addEventListener("input",function(){
+  var t=inp.value.replace(",",".").replace(/[^0-9.]/g,"");
+  var i=t.indexOf("."); if(i>=0) t=t.slice(0,i+1)+t.slice(i+1).replace(/\./g,"").slice(0,2);
+  inp.value=t; var v=parseFloat(t); monto=isNaN(v)?0:v; marcar(); validar();
+});
+dest.addEventListener("input",validar);
+var colores=["#34c759","#ffd24d","#ff5c8a","#4fd1a5","#ffffff","#ff9b3d","#a06bff"];
+function confeti(){
+  var ok=document.getElementById("enOk");
+  for(var i=0;i<90;i++){
+    var c=document.createElement("i"); c.className="en-conf"; c.style.background=colores[i%colores.length];
+    ok.appendChild(c);
+    var ang=Math.random()*Math.PI*2, fuerza=140+Math.random()*230, dx=Math.cos(ang)*fuerza, dy=Math.sin(ang)*fuerza-120;
+    c.animate([
+      {transform:"translate(-50%,-50%) rotate(0deg)",opacity:1},
+      {transform:"translate("+dx+"px,"+dy+"px) rotate("+(Math.random()*720)+"deg)",opacity:1,offset:.55},
+      {transform:"translate("+(dx*1.15)+"px,"+(dy+320)+"px) rotate("+(Math.random()*1080)+"deg)",opacity:0}
+    ],{duration:1100+Math.random()*700,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});
+    (function(el){ setTimeout(function(){ el.remove(); },1900); })(c);
+  }
+}
+var enviando=false;
+btn.addEventListener("click",function(){
+  if(enviando||btn.disabled) return;
+  enviando=true;
+  document.getElementById("enOkTxt").textContent="Enviaste "+fmt(monto)+" Rhc";
+  var ok=document.getElementById("enOk"); ok.classList.add("on");
+  setTimeout(confeti,450);                 // el confeti explota cuando el círculo se llena
+  setTimeout(function(){                    // luego vuelve al menú de la Wallet
+    ok.classList.remove("on"); enviando=false;
+    irAWalletDespues();
+  },2300);
+});
+function limpiar(){ dest.value=""; inp.value=""; monto=0; document.getElementById("enMsg").value=""; marcar(); validar(); }
+function irAWalletDespues(){ limpiar(); irAWallet(); }
+document.getElementById("enBack").addEventListener("click",function(){ limpiar(); irAWallet(); });
+function saldoActual(){ var n=parseFloat(String(document.getElementById("credit").innerText).replace(/[^0-9.\-]/g,"")); return isNaN(n)?0:n; }
+window.irAEnviar=function(){
+  SALDO=saldoActual(); document.getElementById("enSaldo").textContent=fmt(SALDO);
+  ocultarTodasLasVistas(); limpiar();
+  document.getElementById("enviarView").style.display="block";
+  document.querySelector(".header").style.display="none";
+  bottomNav.style.display="none";
+  window.scrollTo(0,0);
+};
+document.getElementById("wEnviar").addEventListener("click",function(){ irAEnviar(); });
+})();
 document.getElementById("navProfileBtn").addEventListener("click", function() {
   marcarNavActivo(this);
   abrirPerfil();
@@ -2340,6 +2533,7 @@ var bottomNav = document.getElementById("bottomNav");
 function ocultarTodasLasVistas() {
   document.getElementById("walletView").style.display = "none";
   document.getElementById("depositarView").style.display = "none";
+  document.getElementById("enviarView").style.display = "none";
   document.getElementById("ordenesView").style.display = "none";
   document.getElementById("depositosView").style.display = "none";
   document.querySelector(".header").style.display = "";
